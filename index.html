@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logesh & Kirthiga Engagement</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        /* Modernized Theme Variables with Day/Night Overrides */
+        :root {
+            --bg-base: #e2e5e2; /* Modern Sage */
+            --card-bg: rgba(255, 255, 255, 0.88); 
+            --text-main: #1b2620; 
+            --text-muted: #4a5750; 
+            --accent-gold: #c5a880; 
+            --accent-line: rgba(27, 38, 32, 0.12);
+            --transition-speed: 0.8s;
+        }
+
+        /* Auto Dark Mode/Night Mode Override Triggered after 6 PM */
+        .night-mode {
+            --bg-base: #121815; /* Deep Charcoal Emerald */
+            --card-bg: rgba(27, 38, 32, 0.85); 
+            --text-main: #fcfbfa; 
+            --text-muted: #a3b0a9; 
+            --accent-gold: #d9c3a5; 
+            --accent-line: rgba(252, 251, 250, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 1s ease, color 1s ease;
+            overflow: hidden; /* Locked until wax seal envelope is opened */
+        }
+
+        /* 4. DIGITAL ENVELOPE & WAX SEAL OVERLAY INTERFACE */
+        #envelope-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--bg-base);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform var(--transition-speed) cubic-bezier(0.76, 0, 0.24, 1), opacity var(--transition-speed) ease;
+        }
+
+        .envelope-back {
+            width: 90vw;
+            max-width: 440px;
+            height: 320px;
+            background: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .wax-seal {
+            width: 75px;
+            height: 75px;
+            background: radial-gradient(circle, #d9c3a5 0%, #b89970 100%);
+            border-radius: 50%;
+            border: 2px dashed rgba(255,255,255,0.25);
+            box-shadow: 0 8px 20px rgba(184, 153, 112, 0.4), inset 0 2px 4px rgba(255,255,255,0.4);
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #1b2620;
+            letter-spacing: 1px;
+            user-select: none;
+            transition: transform 0.3s ease;
+        }
+
+        .wax-seal:hover {
+            transform: scale(1.05);
+        }
+
+        .seal-hint {
+            position: absolute;
+            bottom: 40px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            animation: pulse 2s infinite;
+        }
+
+        /* Envelope open trigger transformations */
+        .reveal-invite #envelope-overlay {
+            transform: translateY(-100vh);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* 1. DYNAMIC SCROLL-TO-BLUR BACKGROUND PATTERN */
+        #dynamic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: url('https://i.postimg.cc/3x5RCk4k/cpy.png');
+            background-size: contain; 
+            background-position: center top; 
+            background-repeat: repeat-y; 
+            opacity: 0.45; /* Starts crisp and bold */
+            z-index: -2;
+            filter: grayscale(5%) blur(0px);
+            transition: opacity 0.3s ease, filter 0.3s ease;
+            will-change: opacity, filter;
+        }
+
+        /* 2. FLOATING MINIMALIST GOLD TRADITIONAL OUTLINES */
+        .traditional-accent {
+            position: fixed;
+            width: 120px;
+            height: 120px;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: -1;
+            transform-origin: center;
+        }
+
+        .accent-top-left {
+            top: -20px;
+            left: -20px;
+            animation: floatingRotation 25s linear infinite;
+        }
+
+        .accent-bottom-right {
+            bottom: -20px;
+            right: -20px;
+            animation: floatingRotationInverse 30s linear infinite;
+        }
+
+        /* Main Invitation UI elements */
+        .audio-wrapper {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            z-index: 100;
+        }
+
+        .audio-toggle-btn {
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--accent-line);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            font-weight: 500;
+        }
+
+        .section-view {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .invitation-container {
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            padding: 55px 30px;
+            background-color: var(--card-bg); 
+            backdrop-filter: blur(16px);
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .intro-text {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .names {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.4rem;
+            font-weight: 400;
+            font-style: italic;
+            line-height: 1.2;
+            margin-bottom: 35px;
+            letter-spacing: 1px;
+        }
+
+        .names span {
+            display: block;
+            font-family: 'Inter', sans-serif;
+            font-style: normal;
+            font-size: 1.1rem;
+            font-weight: 300;
+            margin: 12px 0;
+            color: var(--accent-gold);
+        }
+
+        .divider {
+            height: 1px;
+            background-color: var(--accent-gold);
+            width: 50px;
+            margin: 0 auto 35px auto;
+            opacity: 0.7;
+        }
+
+        .detail-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent-gold);
+            margin-bottom: 14px;
+            font-weight: 600;
+        }
+
+        .detail-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.1rem;
+            line-height: 1.4;
+        }
+
+        .address-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-top: 10px;
+            line-height: 1.6;
+            max-width: 340px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .countdown-string {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            margin-top: 25px;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .action-trigger {
+            margin-top: 45px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .btn-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .scroll-indicator-line {
+            width: 1px;
+            height: 35px;
+            background: linear-gradient(to bottom, var(--text-main) 50%, transparent 50%);
+            background-size: 100% 200%;
+            background-position: top;
+            animation: strokeMove 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        .cta-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 30px;
+            align-items: center;
+        }
+
+        .btn-solid, .btn-outline {
+            display: inline-block;
+            width: 100%;
+            max-width: 260px;
+            padding: 14px 20px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .btn-solid {
+            background-color: var(--text-main);
+            color: var(--bg-base);
+            border: 1px solid var(--text-main);
+        }
+
+        .btn-solid:hover {
+            background-color: transparent;
+            color: var(--text-main);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--text-main);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--text-main);
+            color: var(--bg-base);
+        }
+
+        .footer-note {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.6rem;
+            color: var(--text-muted);
+            margin-top: 45px;
+        }
+
+        /* Structural Animations */
+        @keyframes strokeMove {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 0% 100%; }
+            100% { background-position: 0% 0%; }
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.4; }
+            50% { opacity: 0.9; }
+            100% { opacity: 0.4; }
+        }
+
+        @keyframes floatingRotation {
+            from { transform: rotate(0deg) translateY(0px) scale(1); }
+            50% { transform: rotate(180deg) translateY(10px) scale(1.05); }
+            to { transform: rotate(360deg) translateY(0px) scale(1); }
+        }
+
+        @keyframes floatingRotationInverse {
+            from { transform: rotate(360deg) translateY(0px) scale(1.05); }
+            50% { transform: rotate(180deg) translateY(-8px) scale(0.98); }
+            to { transform: rotate(0deg) translateY(0px) scale(1.05); }
+        }
+
+        @media (max-width: 480px) {
+            .names { font-size: 2.8rem; }
+            .detail-value { font-size: 1.8rem; }
+            .invitation-container { padding: 45px 20px; width: 92%; }
+            .audio-wrapper { top: 15px; right: 15px; }
+            .traditional-accent { width: 80px; height: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="envelope-overlay">
+        <div class="envelope-back">
+            <div class="wax-seal" onclick="openInvitation()">L & K</div>
+            <div class="seal-hint">Tap Seal to Open</div>
+        </div>
+    </div>
+
+    <div class="audio-wrapper">
+        <button class="audio-toggle-btn" id="musicBtn" onclick="togglePlay()">Play Music</button>
+        <audio id="inviteAudio" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+    </div>
+
+    <div id="dynamic-bg"></div>
+
+    <svg class="traditional-accent accent-top-left" viewBox="0 0 100 100" stroke="#c5a880" fill="none" stroke-width="0.7">
+        <circle cx="50" cy="50" r="40"/>
+        <circle cx="50" cy="50" r="30" stroke-dasharray="4 2"/>
+        <path d="M50,0 L50,100 M0,50 L100,50 M15,15 L85,85 M15,85 L85,15" opacity="0.5"/>
+    </svg>
+    <svg class="traditional-accent accent-bottom-right" viewBox="0 0 100 100" stroke="#c5a880" fill="none" stroke-width="0.7">
+        <circle cx="50" cy="50" r="40"/>
+        <polygon points="50,10 90,50 50,90 10,50" stroke-dasharray="2 2"/>
+        <circle cx="50" cy="50" r="20"/>
+    </svg>
+
+    <section class="section-view" id="hero-view">
+        <div class="invitation-container">
+            <p class="intro-text">Together with their families</p>
+            <h1 class="names">
+                Logesh 
+                <span>&</span> 
+                Kirthiga
+            </h1>
+            <p class="intro-text" style="margin-bottom: 0;">Invite you to celebrate their engagement</p>
+            
+            <button class="action-trigger" onclick="document.getElementById('date-view').scrollIntoView();">
+                <span class="btn-label">Reveal Schedule</span>
+                <div class="scroll-indicator-line"></div>
+            </button>
+        </div>
+    </section>
+
+    <section class="section-view" id="date-view">
+        <div class="invitation-container">
+            <p class="detail-label">When</p>
+            <div class="divider"></div>
+            <p class="detail-value">Sunday, September 13</p>
+            <p class="address-text" style="font-weight: 500; color: var(--text-main); font-size: 1.1rem; margin-top: 6px;">11:00 AM onwards</p>
+            
+            <p class="countdown-string" id="timerString">00d : 00h : 00m : 00s</p>
+
+            <button class="action-trigger" onclick="document.getElementById('venue-view').scrollIntoView();">
+                <span class="btn-label">View Venue Location</span>
+                <div class="scroll-indicator-line"></div>
+            </button>
+        </div>
+    </section>
+
+    <section class="section-view" id="venue-view">
+        <div class="invitation-container">
+            <p class="detail-label">Where</p>
+            <div class="divider"></div>
+            <p class="detail-value">Thirumurai Dhevaram Padasalai</p>
+            <p class="address-text">
+                78, near Thirunagecharam Shri Sivan temple,<br>
+                Kundrathur, Chennai,<br>
+                Tamil Nadu 600069
+            </p>
+            
+            <div class="cta-group">
+                <a href="https://maps.app.goo.gl/FcDf8CYGWEapUJxP6" target="_blank" class="btn-solid" onclick="triggerCelebration(event)">Open in Google Maps</a>
+                <a href="#" class="btn-outline" onclick="buildCalendarEvent(event)">Add to Calendar</a>
+            </div>
+
+            <p class="footer-note">Can't wait to celebrate with you</p>
+        </div>
+    </section>
+
+    <script>
+        // 5. SUN & MOON AUTOMATIC TIME-OF-DAY DETECTION ENGINE
+        function initTimeDetectionTheme() {
+            const currentHour = new Date().getHours();
+            // Automatically transitions layout to night mood between 6:00 PM and 6:00 AM
+            if (currentHour >= 18 || currentHour < 6) {
+                document.documentElement.classList.add('night-mode');
+            }
+        }
+        initTimeDetectionTheme();
+
+        // Envelope Open Action
+        function openInvitation() {
+            document.body.classList.add('reveal-invite');
+            document.body.style.overflow = "auto"; // Unlock scrolling once open
+            
+            // Subtle premium entry burst
+            confetti({ particleCount: 20, spread: 40, colors: ['#c5a880', '#ffffff'] });
+            
+            // Auto-trigger soft background sound layer play (if supported by user browser policy hooks)
+            togglePlay();
+        }
+
+        // Audio Controller Logic
+        const audio = document.getElementById('inviteAudio');
+        const btn = document.getElementById('musicBtn');
+        
+        function togglePlay() {
+            if (audio.paused) {
+                audio.play().catch(e => console.log("Audio waiting for explicit user gesture trigger interaction"));
+                btn.innerText = "Mute Music";
+            } else {
+                audio.pause();
+                btn.innerText = "Play Music";
+            }
+        }
+
+        // 1. SCROLL-TO-BLUR VISUAL CAMERA RENDER LOGIC
+        window.addEventListener('scroll', () => {
+            const scrollDistance = window.scrollY;
+            const viewportHeight = window.innerHeight;
+            const bgElement = document.getElementById('dynamic-bg');
+            
+            // Scales background property mapping dynamic values relative to travel paths
+            let factor = Math.min(scrollDistance / (viewportHeight * 1.2), 1);
+            
+            let dynamicOpacity = 0.45 - (factor * 0.25); // Drops from 0.45 down towards a soft 0.20 blur floor
+            let dynamicBlur = factor * 8; // Steps up smoothly to an 8px texture blur
+            
+            bgElement.style.opacity = dynamicOpacity;
+            bgElement.style.filter = `grayscale(5%) blur(${dynamicBlur}px)`;
+        });
+
+        // Countdown Ticking Engine (Includes seconds live tracking loops)
+        function runCountdown() {
+            const targetedEventDate = new Date("Sep 13, 2026 11:00:00").getTime();
+            
+            setInterval(() => {
+                const liveTimestamp = new Date().getTime();
+                const deltaDifference = targetedEventDate - liveTimestamp;
+                
+                if (deltaDifference < 0) {
+                    document.getElementById("timerString").innerText = "The Celebration Begins";
+                    return;
+                }
+                
+                const days = Math.floor(deltaDifference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((deltaDifference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((deltaDifference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((deltaDifference % (1000 * 60)) / 1000);
+                
+                const d = days < 10 ? '0' + days : days;
+                const h = hours < 10 ? '0' + hours : hours;
+                const m = minutes < 10 ? '0' + minutes : minutes;
+                const s = seconds < 10 ? '0' + seconds : seconds;
+                
+                document.getElementById("timerString").innerText = `${d}d : ${h}h : ${m}m : ${s}s`;
+            }, 1000);
+        }
+        runCountdown();
+
+        function triggerCelebration(event) {
+            event.preventDefault();
+            const destinationUrl = event.target.href;
+            const colorsPalette = document.documentElement.classList.contains('night-mode') ? ['#fcfbfa', '#d9c3a5', '#1b2620'] : ['#1b2620', '#c5a880', '#ffffff'];
+            
+            confetti({ particleCount: 45, spread: 65, colors: colorsPalette });
+            confetti({ particleCount: 45, spread: 65, colors: colorsPalette });
+
+            setTimeout(() => { window.open(destinationUrl, '_blank'); }, 750);
+        }
+
+        function buildCalendarEvent(event) {
+            event.preventDefault();
+            const eventDetails = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'BEGIN:VEVENT',
+                'URL:' + document.URL,
+                'DTSTART:20260913T053000Z', 
+                'DTEND:20260913T093000Z',
+                'SUMMARY:Logesh & Kirthiga Engagement Celebration',
+                'DESCRIPTION:Join us to celebrate our engagement at Chennai.',
+                'LOCATION:Thirumurai Dhevaram Padasalai, Kundrathur, Chennai, Tamil Nadu 600069',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\n');
+
+            const blob = new Blob([eventDetails], { type: 'text/calendar;charset=utf-8;' });
+            const downloadLink = document.createElement('a');
+            downloadLink.href = URL.createObjectURL(blob);
+            downloadLink.setAttribute('download', 'Logesh_Kirthiga_Engagement.ics');
+            document.body.appendChild(downloadLink);
+            downloadLink.click();
+            document.body.removeChild(downloadLink);
+        }
+    </script>
+</body>
+</html>

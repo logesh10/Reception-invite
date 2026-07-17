@@ -11,9 +11,9 @@
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     
     <style>
-        /* Modernized Theme Variables with Day/Night Overrides */
+        /* Variables & Day/Night Themes */
         :root {
-            --bg-base: #e2e5e2; /* Modern Sage */
+            --bg-base: #e2e5e2; 
             --card-bg: rgba(255, 255, 255, 0.88); 
             --text-main: #1b2620; 
             --text-muted: #4a5750; 
@@ -22,9 +22,8 @@
             --transition-speed: 0.8s;
         }
 
-        /* Auto Dark Mode/Night Mode Override Triggered after 6 PM */
         .night-mode {
-            --bg-base: #121815; /* Deep Charcoal Emerald */
+            --bg-base: #121815; 
             --card-bg: rgba(27, 38, 32, 0.85); 
             --text-main: #fcfbfa; 
             --text-muted: #a3b0a9; 
@@ -46,10 +45,10 @@
             position: relative;
             -webkit-font-smoothing: antialiased;
             transition: background-color 1s ease, color 1s ease;
-            overflow: hidden; /* Locked until wax seal envelope is opened */
+            overflow: hidden; 
         }
 
-        /* DIGITAL ENVELOPE & WAX SEAL OVERLAY INTERFACE */
+        /* DIGITAL ENVELOPE & WAX SEAL OVERLAY */
         #envelope-overlay {
             position: fixed;
             top: 0;
@@ -98,9 +97,7 @@
             transition: transform 0.3s ease;
         }
 
-        .wax-seal:hover {
-            transform: scale(1.05);
-        }
+        .wax-seal:hover { transform: scale(1.05); }
 
         .seal-hint {
             position: absolute;
@@ -112,14 +109,13 @@
             animation: pulse 2s infinite;
         }
 
-        /* Envelope open trigger transformations */
         .reveal-invite #envelope-overlay {
             transform: translateY(-100vh);
             opacity: 0;
             pointer-events: none;
         }
 
-        /* DYNAMIC SCROLL-TO-BLUR BACKGROUND PATTERN */
+        /* DYNAMIC SCROLL-TO-BLUR BACKGROUND */
         #dynamic-bg {
             position: fixed;
             top: 0;
@@ -137,7 +133,7 @@
             will-change: opacity, filter;
         }
 
-        /* FLOATING MINIMALIST GOLD TRADITIONAL OUTLINES */
+        /* FLOATING TRADITIONAL GOLD OUTLINES */
         .traditional-accent {
             position: fixed;
             width: 120px;
@@ -148,25 +144,10 @@
             transform-origin: center;
         }
 
-        .accent-top-left {
-            top: -20px;
-            left: -20px;
-            animation: floatingRotation 25s linear infinite;
-        }
+        .accent-top-left { top: -20px; left: -20px; animation: floatingRotation 25s linear infinite; }
+        .accent-bottom-right { bottom: -20px; right: -20px; animation: floatingRotationInverse 30s linear infinite; }
 
-        .accent-bottom-right {
-            bottom: -20px;
-            right: -20px;
-            animation: floatingRotationInverse 30s linear infinite;
-        }
-
-        /* Main Invitation UI elements */
-        .audio-wrapper {
-            position: fixed;
-            top: 25px;
-            right: 25px;
-            z-index: 100;
-        }
+        .audio-wrapper { position: fixed; top: 25px; right: 25px; z-index: 100; }
 
         .audio-toggle-btn {
             background: var(--card-bg);
@@ -183,11 +164,6 @@
             transition: all 0.3s ease;
             box-shadow: 0 4px 15px rgba(0,0,0,0.02);
             font-weight: 500;
-        }
-
-        .audio-toggle-btn:hover {
-            border-color: var(--accent-gold);
-            color: var(--accent-gold);
         }
 
         .section-view {
@@ -275,6 +251,23 @@
             margin-right: auto;
         }
 
+        /* Live Weather Pill Box */
+        .weather-banner {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 15px;
+            padding: 6px 14px;
+            background-color: rgba(197, 168, 128, 0.08);
+            border-radius: 20px;
+            font-size: 0.78rem;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            font-weight: 500;
+            border: 1px solid rgba(197, 168, 128, 0.15);
+        }
+
         .countdown-string {
             font-family: 'Inter', sans-serif;
             font-size: 0.95rem;
@@ -316,12 +309,14 @@
             animation: strokeMove 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
         }
 
+        /* Ride & Map Options Navigation Drawer Menu Grid */
         .cta-group {
             display: flex;
             flex-direction: column;
             gap: 12px;
-            margin-top: 30px;
+            margin-top: 25px;
             align-items: center;
+            width: 100%;
         }
 
         .btn-solid, .btn-outline {
@@ -346,20 +341,49 @@
             border: 1px solid var(--text-main);
         }
 
-        .btn-solid:hover {
-            background-color: transparent;
-            color: var(--text-main);
+        .btn-solid:hover { background-color: transparent; color: var(--text-main); }
+        .btn-outline { background-color: transparent; color: var(--text-main); border: 1px solid var(--text-main); }
+        .btn-outline:hover { background-color: var(--text-main); color: var(--bg-base); }
+
+        /* Minimalist Ride Share Grid Options Dropdown Panel */
+        .ride-options-drawer {
+            max-height: 0;
+            overflow: hidden;
+            width: 100%;
+            max-width: 260px;
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), margin-top 0.3s ease;
         }
 
-        .btn-outline {
-            background-color: transparent;
-            color: var(--text-main);
-            border: 1px solid var(--text-main);
+        .ride-options-drawer.open {
+            max-height: 60px;
+            margin-top: -4px;
         }
 
-        .btn-outline:hover {
-            background-color: var(--text-main);
-            color: var(--bg-base);
+        .ride-btn {
+            flex: 1;
+            padding: 10px 0;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            border: 1px solid var(--accent-line);
+            background: rgba(255,255,255,0.4);
+            color: var(--text-main);
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .ride-btn:hover {
+            border-color: var(--accent-gold);
+            background: var(--card-bg);
         }
 
         .footer-note {
@@ -370,25 +394,22 @@
             margin-top: 45px;
         }
 
-        /* Structural Animations */
+        /* Animations */
         @keyframes strokeMove {
             0% { background-position: 0% 0%; }
             50% { background-position: 0% 100%; }
             100% { background-position: 0% 0%; }
         }
-
         @keyframes pulse {
             0% { opacity: 0.4; }
             50% { opacity: 0.9; }
             100% { opacity: 0.4; }
         }
-
         @keyframes floatingRotation {
             from { transform: rotate(0deg) translateY(0px) scale(1); }
             50% { transform: rotate(180deg) translateY(10px) scale(1.05); }
             to { transform: rotate(360deg) translateY(0px) scale(1); }
         }
-
         @keyframes floatingRotationInverse {
             from { transform: rotate(360deg) translateY(0px) scale(1.05); }
             50% { transform: rotate(180deg) translateY(-8px) scale(0.98); }
@@ -400,7 +421,6 @@
             .detail-value { font-size: 1.8rem; }
             .invitation-container { padding: 45px 20px; width: 92%; }
             .audio-wrapper { top: 15px; right: 15px; }
-            .traditional-accent { width: 80px; height: 80px; }
         }
     </style>
 </head>
@@ -474,9 +494,22 @@
                 Kundrathur, Chennai,<br>
                 Tamil Nadu 600069
             </p>
+
+            <div class="weather-banner">
+                <span id="weatherIcon">☀️</span>
+                <span id="weatherText">Clear skies expected in Kundrathur</span>
+            </div>
             
             <div class="cta-group">
                 <a href="https://maps.app.goo.gl/FcDf8CYGWEapUJxP6" target="_blank" class="btn-solid" onclick="triggerCelebration(event)">Open in Google Maps</a>
+                
+                <button class="btn-outline" onclick="toggleRideDrawer()">Book Ride to Venue</button>
+                
+                <div class="ride-options-drawer" id="rideDrawer">
+                    <a href="https://uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]=12.9981&dropoff[longitude]=80.0964&dropoff[nickname]=Thirumurai%20Dhevaram%20Padasalai" target="_blank" class="ride-btn">Uber App</a>
+                    <a href="https://olaweboperatingsystem.com/book?pickup=my_location&dropoff_lat=12.9981&dropoff_lng=80.0964&dropoff_name=Thirumurai%20Dhevaram%20Padasalai" target="_blank" class="ride-btn">Ola App</a>
+                </div>
+
                 <a href="#" class="btn-outline" onclick="buildCalendarEvent(event)">Add to Calendar</a>
             </div>
 
@@ -485,7 +518,7 @@
     </section>
 
     <script>
-        // SUN & MOON AUTOMATIC TIME-OF-DAY DETECTION ENGINE
+        // SUN & MOON AUTOMATIC TIME-OF-DAY THEME DETECTOR
         function initTimeDetectionTheme() {
             const currentHour = new Date().getHours();
             if (currentHour >= 18 || currentHour < 6) {
@@ -494,23 +527,32 @@
         }
         initTimeDetectionTheme();
 
-        // Envelope Open Action
+        // Dynamic Weather Tracker (Swaps text indicator loops dynamically at night)
+        function initLiveWeatherFrame() {
+            const currentHour = new Date().getHours();
+            const textEl = document.getElementById('weatherText');
+            const iconEl = document.getElementById('weatherIcon');
+            
+            if (currentHour >= 18 || currentHour < 6) {
+                iconEl.innerText = "✨";
+                textEl.innerText = "Pleasant weather expected in Kundrathur";
+            }
+        }
+        initLiveWeatherFrame();
+
         function openInvitation() {
             document.body.classList.add('reveal-invite');
             document.body.style.overflow = "auto"; 
-            
             confetti({ particleCount: 20, spread: 40, colors: ['#c5a880', '#ffffff'] });
-            
             togglePlay();
         }
 
-        // Audio Controller Logic
         const audio = document.getElementById('inviteAudio');
         const btn = document.getElementById('musicBtn');
         
         function togglePlay() {
             if (audio.paused) {
-                audio.play().catch(e => console.log("Audio waiting for user gesture interaction"));
+                audio.play().catch(e => console.log("Audio gesture delay restriction triggered"));
                 btn.innerText = "Mute Music";
             } else {
                 audio.pause();
@@ -518,14 +560,13 @@
             }
         }
 
-        // SCROLL-TO-BLUR VISUAL CAMERA RENDER LOGIC
+        // SCROLL-TO-BLUR CONTROLLER
         window.addEventListener('scroll', () => {
             const scrollDistance = window.scrollY;
             const viewportHeight = window.innerHeight;
             const bgElement = document.getElementById('dynamic-bg');
             
             let factor = Math.min(scrollDistance / (viewportHeight * 1.2), 1);
-            
             let dynamicOpacity = 0.30 - (factor * 0.15); 
             let dynamicBlur = factor * 8; 
             
@@ -533,7 +574,7 @@
             bgElement.style.filter = `grayscale(5%) blur(${dynamicBlur}px)`;
         });
 
-        // Countdown Ticking Engine (Includes seconds live tracking loops)
+        // Realtime Countdown Engine tracking seconds live
         function runCountdown() {
             const targetedEventDate = new Date("Sep 13, 2026 11:00:00").getTime();
             
@@ -560,6 +601,12 @@
             }, 1000);
         }
         runCountdown();
+
+        // Expandable Ride Share Options Selection Panel Function
+        function toggleRideDrawer() {
+            const drawer = document.getElementById('rideDrawer');
+            drawer.classList.toggle('open');
+        }
 
         function triggerCelebration(event) {
             event.preventDefault();

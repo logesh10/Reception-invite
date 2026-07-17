@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:image" content="https://i.postimg.cc/3x5RCk4k/cpy.png">
     <title>Logesh & Kirthiga Engagement</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,7 +49,7 @@
             overflow: hidden; /* Locked until wax seal envelope is opened */
         }
 
-        /* 4. DIGITAL ENVELOPE & WAX SEAL OVERLAY INTERFACE */
+        /* DIGITAL ENVELOPE & WAX SEAL OVERLAY INTERFACE */
         #envelope-overlay {
             position: fixed;
             top: 0;
@@ -118,7 +119,7 @@
             pointer-events: none;
         }
 
-        /* 1. DYNAMIC SCROLL-TO-BLUR BACKGROUND PATTERN */
+        /* DYNAMIC SCROLL-TO-BLUR BACKGROUND PATTERN */
         #dynamic-bg {
             position: fixed;
             top: 0;
@@ -129,14 +130,14 @@
             background-size: contain; 
             background-position: center top; 
             background-repeat: repeat-y; 
-            opacity: 0.45; /* Starts crisp and bold */
+            opacity: 0.30; 
             z-index: -2;
             filter: grayscale(5%) blur(0px);
             transition: opacity 0.3s ease, filter 0.3s ease;
             will-change: opacity, filter;
         }
 
-        /* 2. FLOATING MINIMALIST GOLD TRADITIONAL OUTLINES */
+        /* FLOATING MINIMALIST GOLD TRADITIONAL OUTLINES */
         .traditional-accent {
             position: fixed;
             width: 120px;
@@ -182,6 +183,11 @@
             transition: all 0.3s ease;
             box-shadow: 0 4px 15px rgba(0,0,0,0.02);
             font-weight: 500;
+        }
+
+        .audio-toggle-btn:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
         }
 
         .section-view {
@@ -409,7 +415,7 @@
 
     <div class="audio-wrapper">
         <button class="audio-toggle-btn" id="musicBtn" onclick="togglePlay()">Play Music</button>
-        <audio id="inviteAudio" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+        <audio id="inviteAudio" loop src="https://www.image2url.com/r2/default/audio/1784286134361-95451b03-69e0-4275-ab49-a4f8c218a31d.mp3"></audio>
     </div>
 
     <div id="dynamic-bg"></div>
@@ -479,10 +485,9 @@
     </section>
 
     <script>
-        // 5. SUN & MOON AUTOMATIC TIME-OF-DAY DETECTION ENGINE
+        // SUN & MOON AUTOMATIC TIME-OF-DAY DETECTION ENGINE
         function initTimeDetectionTheme() {
             const currentHour = new Date().getHours();
-            // Automatically transitions layout to night mood between 6:00 PM and 6:00 AM
             if (currentHour >= 18 || currentHour < 6) {
                 document.documentElement.classList.add('night-mode');
             }
@@ -492,12 +497,10 @@
         // Envelope Open Action
         function openInvitation() {
             document.body.classList.add('reveal-invite');
-            document.body.style.overflow = "auto"; // Unlock scrolling once open
+            document.body.style.overflow = "auto"; 
             
-            // Subtle premium entry burst
             confetti({ particleCount: 20, spread: 40, colors: ['#c5a880', '#ffffff'] });
             
-            // Auto-trigger soft background sound layer play (if supported by user browser policy hooks)
             togglePlay();
         }
 
@@ -507,7 +510,7 @@
         
         function togglePlay() {
             if (audio.paused) {
-                audio.play().catch(e => console.log("Audio waiting for explicit user gesture trigger interaction"));
+                audio.play().catch(e => console.log("Audio waiting for user gesture interaction"));
                 btn.innerText = "Mute Music";
             } else {
                 audio.pause();
@@ -515,17 +518,16 @@
             }
         }
 
-        // 1. SCROLL-TO-BLUR VISUAL CAMERA RENDER LOGIC
+        // SCROLL-TO-BLUR VISUAL CAMERA RENDER LOGIC
         window.addEventListener('scroll', () => {
             const scrollDistance = window.scrollY;
             const viewportHeight = window.innerHeight;
             const bgElement = document.getElementById('dynamic-bg');
             
-            // Scales background property mapping dynamic values relative to travel paths
             let factor = Math.min(scrollDistance / (viewportHeight * 1.2), 1);
             
-            let dynamicOpacity = 0.45 - (factor * 0.25); // Drops from 0.45 down towards a soft 0.20 blur floor
-            let dynamicBlur = factor * 8; // Steps up smoothly to an 8px texture blur
+            let dynamicOpacity = 0.30 - (factor * 0.15); 
+            let dynamicBlur = factor * 8; 
             
             bgElement.style.opacity = dynamicOpacity;
             bgElement.style.filter = `grayscale(5%) blur(${dynamicBlur}px)`;

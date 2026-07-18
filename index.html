@@ -1,648 +1,116 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:image" content="https://i.postimg.cc/3x5RCk4k/cpy.png">
-    <title>Logesh & Kirthiga Engagement</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    
-    <style>
-        /* Variables & Day/Night Themes */
-        :root {
-            --bg-base: #e2e5e2; 
-            --card-bg: rgba(255, 255, 255, 0.88); 
-            --text-main: #1b2620; 
-            --text-muted: #4a5750; 
-            --accent-gold: #c5a880; 
-            --accent-line: rgba(27, 38, 32, 0.12);
-            --transition-speed: 0.8s;
-        }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182b25">
+  <meta name="description" content="Engagement celebration invitation for Logesh and Kirthiga">
+  <meta property="og:image" content="https://i.postimg.cc/3x5RCk4k/cpy.png">  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <title>Logesh &amp; Kirthiga — Engagement</title>
+  <style>
+    /* ---------- Foundations ---------- */
+    :root { --ink:#18352c; --deep:#11261f; --gold:#b79559; --gold-light:#e1c995; --ivory:#fbf8f1; --rose:#c78579; --muted:#66736b; --line:rgba(183,149,89,.42); --shadow:0 28px 70px rgba(27,44,37,.16); }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; background:var(--ivory); }
+    body { margin:0; color:var(--ink); font-family:Inter, sans-serif; overflow-x:hidden; background:#f8f4eb; }
+    button,a { -webkit-tap-highlight-color:transparent; }
+    button:focus-visible,a:focus-visible { outline:3px solid var(--gold); outline-offset:4px; }
+    .sr-only { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+    .floral-bg { position:fixed; inset:0; z-index:0; background:linear-gradient(rgba(250,247,238,.56),rgba(250,247,238,.56)),url('assets/couple-background.png') center/cover no-repeat,url('assets/floral-luxury-background.png') center/cover; transform:translateZ(0); }
+    .grain { position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.12; background-image:radial-gradient(rgba(68,52,31,.4) .5px, transparent .6px); background-size:5px 5px; mix-blend-mode:multiply; }
 
-        .night-mode {
-            --bg-base: #121815; 
-            --card-bg: rgba(27, 38, 32, 0.85); 
-            --text-main: #fcfbfa; 
-            --text-muted: #a3b0a9; 
-            --accent-gold: #d9c3a5; 
-            --accent-line: rgba(252, 251, 250, 0.15);
-        }
+    /* ---------- Entry experience ---------- */
+    .preloader { position:fixed; inset:0; z-index:30; display:grid; place-items:center; background:var(--deep); color:var(--ivory); transition:opacity .6s ease,visibility .6s ease; }
+    .preloader.done { opacity:0; visibility:hidden; }
+    .preloader__mark { font:600 1.05rem Cinzel,serif; letter-spacing:.25em; text-align:center; }
+    .preloader__line { width:130px; height:1px; margin:18px auto 0; overflow:hidden; background:rgba(255,255,255,.18); }
+    .preloader__line::after { content:''; display:block; height:100%; background:var(--gold-light); animation:load 1.2s ease-in-out infinite; }
+    #envelope { position:fixed; inset:0; z-index:20; display:grid; place-items:center; padding:24px; background:radial-gradient(circle at 50% 18%,#49645b 0,#1a3028 58%,#10231d 100%); transition:visibility .1s .1s; }
+    #envelope.is-open { pointer-events:none; visibility:hidden; }
+    .envelope-scene { width:min(92vw,570px); min-height:420px; position:relative; display:grid; place-items:center; perspective:1500px; }
+    .envelope-card { z-index:1; position:absolute; width:78%; height:225px; top:52px; padding:38px 18px; text-align:center; color:var(--ink); background:#f9f4e9; box-shadow:0 16px 30px rgba(0,0,0,.22); transform:translateY(55px); }
+    .envelope-card p { margin:0; font:italic 1.45rem 'Cormorant Garamond',serif; } .envelope-card span { font:600 .62rem Inter,sans-serif; text-transform:uppercase; letter-spacing:.25em; color:var(--gold); }
+    .envelope-back { position:absolute; width:100%; height:285px; bottom:18px; background:linear-gradient(145deg,#ead8ba,#fff8ed); box-shadow:0 25px 38px rgba(0,0,0,.25); }
+    .envelope-body { z-index:3; position:absolute; width:100%; height:285px; bottom:18px; overflow:hidden; background:linear-gradient(135deg,#eee1ca,#fff8ed 48%,#e8d7b8); clip-path:polygon(0 0,50% 48%,100% 0,100% 100%,0 100%); }
+    .envelope-fold { position:absolute; z-index:4; width:100%; height:285px; bottom:18px; pointer-events:none; background:linear-gradient(138deg,transparent 49.6%,rgba(156,114,70,.18) 50%,transparent 50.4%),linear-gradient(222deg,transparent 49.6%,rgba(156,114,70,.15) 50%,transparent 50.4%); }
+    .envelope-flap { position:absolute; z-index:5; width:100%; height:188px; top:58px; transform-origin:top; background:linear-gradient(145deg,#fffaf0,#ead8ba); clip-path:polygon(0 0,100% 0,50% 92%); }
+    .seal { position:absolute; z-index:7; display:grid; place-items:center; width:94px; height:94px; border:0; border-radius:50%; color:#f9e9cc; background:radial-gradient(circle at 34% 28%,#d78b78,#923c35 62%,#672720); box-shadow:inset 0 0 0 5px rgba(70,22,20,.25),0 9px 16px rgba(0,0,0,.36); font:600 1.15rem 'Cormorant Garamond',serif; letter-spacing:.06em; cursor:pointer; transition:transform .25s ease; }
+    .seal:hover { transform:scale(1.06); }.seal small { display:block; margin-top:-5px; font:600 .48rem Inter,sans-serif; letter-spacing:.12em; text-transform:uppercase; }
+    .seal-hint { position:absolute; bottom:-20px; color:#ebdfca; font-size:.68rem; letter-spacing:.2em; text-transform:uppercase; }
+    @keyframes load { from{transform:translateX(-100%)} to{transform:translateX(100%)} }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            scroll-behavior: smooth;
-        }
+    /* ---------- Invitation layout ---------- */
+    .sound { position:fixed; z-index:10; top:18px; right:18px; border:1px solid rgba(255,255,255,.45); border-radius:99px; padding:9px 13px; background:rgba(255,255,255,.72); color:var(--deep); font:600 .65rem Inter,sans-serif; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; backdrop-filter:blur(10px); }
+    main,.footer { position:relative; z-index:1; } main { opacity:0; transition:opacity .8s ease; }.ready main { opacity:1; }
+    .section { min-height:100svh; display:grid; place-items:center; padding:82px 20px; position:relative; }
+    .card { width:min(100%,610px); padding:clamp(34px,7vw,68px); text-align:center; background:rgba(255,253,248,.75); border:1px solid rgba(255,255,255,.82); box-shadow:var(--shadow); backdrop-filter:blur(13px); }
+    .eyebrow,.label { margin:0; font:600 .68rem Inter,sans-serif; color:var(--gold); text-transform:uppercase; letter-spacing:.31em; }.eyebrow { color:var(--muted); }
+    h1 { margin:26px 0 24px; font:500 clamp(3.45rem,11vw,6rem)/.86 'Cormorant Garamond',serif; letter-spacing:-.04em; } h1 span { position:relative; top:9px; display:block; margin:8px 0; font:400 1.25rem/.8 Cinzel,serif; color:var(--gold); letter-spacing:.15em; }
+    .lead { margin:0 auto; max-width:350px; font:400 1.3rem/1.35 'Cormorant Garamond',serif; color:#506159; }.script { margin:25px 0 0; font:italic 1.25rem 'Cormorant Garamond',serif; color:var(--muted); }
+    .ornament { display:flex; align-items:center; justify-content:center; gap:12px; margin:26px auto; color:var(--gold); }.ornament::before,.ornament::after { content:''; width:70px; height:1px; background:linear-gradient(90deg,transparent,var(--gold)); }.ornament::after { transform:scaleX(-1); }.ornament b { font:400 1.1rem 'Cormorant Garamond',serif; }
+    .scroll-link { display:inline-flex; flex-direction:column; gap:8px; align-items:center; margin-top:35px; color:var(--ink); text-decoration:none; font-size:.65rem; font-weight:600; letter-spacing:.2em; text-transform:uppercase; }.scroll-link::after { content:'⌄\A⌄'; white-space:pre; color:var(--gold); font:500 1.35rem/.45 Cinzel,serif; letter-spacing:0; animation:drift 1.7s ease-in-out infinite; } @keyframes drift{50%{transform:translateY(7px);opacity:.45}}
 
-        body {
-            background-color: var(--bg-base);
-            color: var(--text-main);
-            font-family: 'Inter', sans-serif;
-            position: relative;
-            -webkit-font-smoothing: antialiased;
-            transition: background-color 1s ease, color 1s ease;
-            overflow: hidden; 
-        }
+    /* ---------- Date and countdown ---------- */
+    .scratch-stage { position:relative; margin:27px 0 22px; touch-action:none; }.date-card { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px; padding:20px 10px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }.date-card strong { font:600 clamp(3rem,10vw,4.7rem)/.8 'Cormorant Garamond',serif; }.date-card span { font:600 .64rem Inter,sans-serif; color:var(--gold); letter-spacing:.25em; text-transform:uppercase; }.date-card .month { font:600 1rem Cinzel,serif; }.date-card .year { color:var(--ink); }.scratch-canvas { position:absolute; inset:0; width:100%; height:100%; cursor:grab; }.scratch-canvas:active { cursor:grabbing; }.scratch-hint { position:absolute; inset:0; display:grid; place-items:center; color:var(--deep); font:600 .6rem Inter,sans-serif; letter-spacing:.18em; text-transform:uppercase; pointer-events:none; transition:opacity .35s; }.scratch-stage.revealed .scratch-hint { opacity:0; }
+    .time { font:500 1.35rem 'Cormorant Garamond',serif; }.timer { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:27px 0 4px; }.flip { padding:10px 4px; color:var(--ivory); background:var(--deep); box-shadow:inset 0 -2px 0 rgba(255,255,255,.12); }.flip b { display:block; font:500 1.65rem/1 Cinzel,serif; }.flip span { display:block; margin-top:6px; font-size:.52rem; letter-spacing:.14em; text-transform:uppercase; opacity:.7; }
+    .countdown-wrap { max-height:0; opacity:0; overflow:hidden; transform:translateY(12px); transition:max-height .8s cubic-bezier(.2,.8,.2,1),opacity .55s ease,transform .55s ease; }.countdown-wrap.visible { max-height:230px; opacity:1; transform:none; }
 
-        /* DIGITAL ENVELOPE & WAX SEAL OVERLAY */
-        #envelope-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background-color: var(--bg-base);
-            z-index: 1000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: transform var(--transition-speed) cubic-bezier(0.76, 0, 0.24, 1), opacity var(--transition-speed) ease;
-        }
+    /* ---------- Venue and actions ---------- */
+    h2 { margin:21px 0 10px; font:500 clamp(2.15rem,8vw,3.3rem)/1 'Cormorant Garamond',serif; }.address { margin:0 auto; max-width:370px; color:var(--muted); font-size:.86rem; line-height:1.75; }.actions { display:grid; gap:11px; margin:32px auto 0; max-width:335px; }.button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:13px 15px; border:1px solid var(--deep); background:transparent; color:var(--deep); font:600 .66rem Inter,sans-serif; text-decoration:none; text-transform:uppercase; letter-spacing:.14em; cursor:pointer; transition:transform .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease; }.button:hover { transform:translateY(-2px); background:var(--deep); color:var(--ivory); box-shadow:0 10px 22px rgba(17,38,31,.18); }.button.primary { background:var(--deep); color:var(--ivory); }.button.primary:hover { background:var(--gold); border-color:var(--gold); }.calendar-menu { display:none; grid-template-columns:1fr 1fr; gap:8px; }.calendar-menu.open { display:grid; }.calendar-menu .button { min-height:40px; font-size:.58rem; }.footer { padding:28px; text-align:center; font:italic 1.22rem 'Cormorant Garamond',serif; color:#5f7068; }
+    .concierge-card { overflow:hidden; position:relative; }.concierge-card::before { content:'❦'; position:absolute; top:-45px; right:-22px; color:rgba(183,149,89,.13); font:14rem 'Cormorant Garamond',serif; }.weather-panel { position:relative; display:grid; grid-template-columns:auto 1fr; align-items:center; gap:17px; margin:27px 0 20px; padding:19px; text-align:left; border:1px solid var(--line); background:linear-gradient(135deg,rgba(255,255,255,.65),rgba(237,224,194,.5)); }.weather-icon { display:grid; place-items:center; width:58px; height:58px; border-radius:50%; color:#805d24; background:rgba(255,250,236,.8); font-size:1.65rem; box-shadow:inset 0 0 0 1px rgba(183,149,89,.28); }.weather-panel strong { display:block; margin-bottom:4px; font:500 1.35rem 'Cormorant Garamond',serif; }.weather-panel span { display:block; color:var(--muted); font-size:.7rem; line-height:1.45; }.ride-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }.ride-grid .button { min-height:54px; }.concierge-note { margin:21px 0 0; font:italic 1.05rem/1.4 'Cormorant Garamond',serif; color:var(--muted); }.utility-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }.utility-grid .button { min-height:42px; font-size:.58rem; }
 
-        .envelope-back {
-            width: 90vw;
-            max-width: 440px;
-            height: 320px;
-            background: var(--card-bg);
-            border-radius: 8px;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
-            border: 1px solid rgba(255,255,255,0.4);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-        }
-
-        .wax-seal {
-            width: 75px;
-            height: 75px;
-            background: radial-gradient(circle, #d9c3a5 0%, #b89970 100%);
-            border-radius: 50%;
-            border: 2px dashed rgba(255,255,255,0.25);
-            box-shadow: 0 8px 20px rgba(184, 153, 112, 0.4), inset 0 2px 4px rgba(255,255,255,0.4);
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.4rem;
-            font-weight: 600;
-            color: #1b2620;
-            letter-spacing: 1px;
-            user-select: none;
-            transition: transform 0.3s ease;
-        }
-
-        .wax-seal:hover { transform: scale(1.05); }
-
-        .seal-hint {
-            position: absolute;
-            bottom: 40px;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            color: var(--text-muted);
-            animation: pulse 2s infinite;
-        }
-
-        .reveal-invite #envelope-overlay {
-            transform: translateY(-100vh);
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        /* DYNAMIC SCROLL-TO-BLUR BACKGROUND */
-        #dynamic-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background-image: url('https://i.postimg.cc/3x5RCk4k/cpy.png');
-            background-size: contain; 
-            background-position: center top; 
-            background-repeat: repeat-y; 
-            opacity: 0.30; 
-            z-index: -2;
-            filter: grayscale(5%) blur(0px);
-            transition: opacity 0.3s ease, filter 0.3s ease;
-            will-change: opacity, filter;
-        }
-
-        /* FLOATING TRADITIONAL GOLD OUTLINES */
-        .traditional-accent {
-            position: fixed;
-            width: 120px;
-            height: 120px;
-            opacity: 0.15;
-            pointer-events: none;
-            z-index: -1;
-            transform-origin: center;
-        }
-
-        .accent-top-left { top: -20px; left: -20px; animation: floatingRotation 25s linear infinite; }
-        .accent-bottom-right { bottom: -20px; right: -20px; animation: floatingRotationInverse 30s linear infinite; }
-
-        .audio-wrapper { position: fixed; top: 25px; right: 25px; z-index: 100; }
-
-        .audio-toggle-btn {
-            background: var(--card-bg);
-            backdrop-filter: blur(8px);
-            border: 1px solid var(--accent-line);
-            padding: 8px 16px;
-            border-radius: 30px;
-            font-family: 'Inter', sans-serif;
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--text-main);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
-            font-weight: 500;
-        }
-
-        .section-view {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 40px 20px;
-            position: relative;
-        }
-
-        .invitation-container {
-            max-width: 500px;
-            width: 100%;
-            text-align: center;
-            padding: 55px 30px;
-            background-color: var(--card-bg); 
-            backdrop-filter: blur(16px);
-            border-radius: 12px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-        }
-
-        .intro-text {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 4px;
-            color: var(--text-muted);
-            margin-bottom: 30px;
-            font-weight: 400;
-        }
-
-        .names {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 3.4rem;
-            font-weight: 400;
-            font-style: italic;
-            line-height: 1.2;
-            margin-bottom: 35px;
-            letter-spacing: 1px;
-        }
-
-        .names span {
-            display: block;
-            font-family: 'Inter', sans-serif;
-            font-style: normal;
-            font-size: 1.1rem;
-            font-weight: 300;
-            margin: 12px 0;
-            color: var(--accent-gold);
-        }
-
-        .divider {
-            height: 1px;
-            background-color: var(--accent-gold);
-            width: 50px;
-            margin: 0 auto 35px auto;
-            opacity: 0.7;
-        }
-
-        .detail-label {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            color: var(--accent-gold);
-            margin-bottom: 14px;
-            font-weight: 600;
-        }
-
-        .detail-value {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 2.1rem;
-            line-height: 1.4;
-        }
-
-        .address-text {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.95rem;
-            color: var(--text-muted);
-            margin-top: 10px;
-            line-height: 1.6;
-            max-width: 340px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        /* Live Weather Pill Box */
-        .weather-banner {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            margin-top: 15px;
-            padding: 6px 14px;
-            background-color: rgba(197, 168, 128, 0.08);
-            border-radius: 20px;
-            font-size: 0.78rem;
-            letter-spacing: 0.5px;
-            color: var(--text-muted);
-            font-weight: 500;
-            border: 1px solid rgba(197, 168, 128, 0.15);
-        }
-
-        .countdown-string {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.95rem;
-            color: var(--text-main);
-            margin-top: 25px;
-            letter-spacing: 1.5px;
-            font-weight: 500;
-            text-transform: uppercase;
-        }
-
-        .action-trigger {
-            margin-top: 45px;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            display: inline-flex;
-            flex-direction: column;
-            align-items: center;
-            font-family: 'Inter', sans-serif;
-            color: var(--text-main);
-            text-decoration: none;
-        }
-
-        .btn-label {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 10px;
-            font-weight: 500;
-            color: var(--text-muted);
-        }
-
-        .scroll-indicator-line {
-            width: 1px;
-            height: 35px;
-            background: linear-gradient(to bottom, var(--text-main) 50%, transparent 50%);
-            background-size: 100% 200%;
-            background-position: top;
-            animation: strokeMove 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-        }
-
-        /* Ride & Map Options Navigation Drawer Menu Grid */
-        .cta-group {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-top: 25px;
-            align-items: center;
-            width: 100%;
-        }
-
-        .btn-solid, .btn-outline {
-            display: inline-block;
-            width: 100%;
-            max-width: 260px;
-            padding: 14px 20px;
-            text-decoration: none;
-            font-size: 0.8rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            text-align: center;
-            cursor: pointer;
-            border-radius: 4px;
-        }
-
-        .btn-solid {
-            background-color: var(--text-main);
-            color: var(--bg-base);
-            border: 1px solid var(--text-main);
-        }
-
-        .btn-solid:hover { background-color: transparent; color: var(--text-main); }
-        .btn-outline { background-color: transparent; color: var(--text-main); border: 1px solid var(--text-main); }
-        .btn-outline:hover { background-color: var(--text-main); color: var(--bg-base); }
-
-        /* Minimalist Ride Share Grid Options Dropdown Panel */
-        .ride-options-drawer {
-            max-height: 0;
-            overflow: hidden;
-            width: 100%;
-            max-width: 260px;
-            display: flex;
-            justify-content: space-between;
-            gap: 8px;
-            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), margin-top 0.3s ease;
-        }
-
-        .ride-options-drawer.open {
-            max-height: 60px;
-            margin-top: -4px;
-        }
-
-        .ride-btn {
-            flex: 1;
-            padding: 10px 0;
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 600;
-            border: 1px solid var(--accent-line);
-            background: rgba(255,255,255,0.4);
-            color: var(--text-main);
-            border-radius: 4px;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-            transition: all 0.2s ease;
-        }
-
-        .ride-btn:hover {
-            border-color: var(--accent-gold);
-            background: var(--card-bg);
-        }
-
-        .footer-note {
-            font-family: 'Cormorant Garamond', serif;
-            font-style: italic;
-            font-size: 1.6rem;
-            color: var(--text-muted);
-            margin-top: 45px;
-        }
-
-        /* Animations */
-        @keyframes strokeMove {
-            0% { background-position: 0% 0%; }
-            50% { background-position: 0% 100%; }
-            100% { background-position: 0% 0%; }
-        }
-        @keyframes pulse {
-            0% { opacity: 0.4; }
-            50% { opacity: 0.9; }
-            100% { opacity: 0.4; }
-        }
-        @keyframes floatingRotation {
-            from { transform: rotate(0deg) translateY(0px) scale(1); }
-            50% { transform: rotate(180deg) translateY(10px) scale(1.05); }
-            to { transform: rotate(360deg) translateY(0px) scale(1); }
-        }
-        @keyframes floatingRotationInverse {
-            from { transform: rotate(360deg) translateY(0px) scale(1.05); }
-            50% { transform: rotate(180deg) translateY(-8px) scale(0.98); }
-            to { transform: rotate(0deg) translateY(0px) scale(1.05); }
-        }
-
-        @media (max-width: 480px) {
-            .names { font-size: 2.8rem; }
-            .detail-value { font-size: 1.8rem; }
-            .invitation-container { padding: 45px 20px; width: 92%; }
-            .audio-wrapper { top: 15px; right: 15px; }
-        }
-    </style>
+    /* ---------- Celebration and responsiveness ---------- */
+    .petal { position:fixed; z-index:19; top:-30px; width:13px; height:19px; border-radius:80% 20% 80% 20%; background:var(--rose); pointer-events:none; will-change:transform; }.petal:nth-child(3n){background:#d9bd78}.petal:nth-child(4n){background:#f2ddd0}
+    @media (max-width:430px){ .section{padding:68px 14px}.card{padding:36px 22px}.envelope-scene{min-height:340px}.envelope-back,.envelope-body,.envelope-fold{height:235px}.envelope-flap{top:62px;height:154px}.envelope-card{height:190px;top:52px}.seal{width:82px;height:82px}.date-card{gap:8px}.timer{gap:5px}.flip b{font-size:1.3rem}.sound{top:11px;right:11px} }
+    @media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important} .floral-bg{transform:none!important} }
+  </style>
 </head>
 <body>
-
-    <div id="envelope-overlay">
-        <div class="envelope-back">
-            <div class="wax-seal" onclick="openInvitation()">L & K</div>
-            <div class="seal-hint">Tap Seal to Open</div>
-        </div>
-    </div>
-
-    <div class="audio-wrapper">
-        <button class="audio-toggle-btn" id="musicBtn" onclick="togglePlay()">Play Music</button>
-        <audio id="inviteAudio" loop src="https://www.image2url.com/r2/default/audio/1784286134361-95451b03-69e0-4275-ab49-a4f8c218a31d.mp3"></audio>
-    </div>
-
-    <div id="dynamic-bg"></div>
-
-    <svg class="traditional-accent accent-top-left" viewBox="0 0 100 100" stroke="#c5a880" fill="none" stroke-width="0.7">
-        <circle cx="50" cy="50" r="40"/>
-        <circle cx="50" cy="50" r="30" stroke-dasharray="4 2"/>
-        <path d="M50,0 L50,100 M0,50 L100,50 M15,15 L85,85 M15,85 L85,15" opacity="0.5"/>
-    </svg>
-    <svg class="traditional-accent accent-bottom-right" viewBox="0 0 100 100" stroke="#c5a880" fill="none" stroke-width="0.7">
-        <circle cx="50" cy="50" r="40"/>
-        <polygon points="50,10 90,50 50,90 10,50" stroke-dasharray="2 2"/>
-        <circle cx="50" cy="50" r="20"/>
-    </svg>
-
-    <section class="section-view" id="hero-view">
-        <div class="invitation-container">
-            <p class="intro-text">Together with their families</p>
-            <h1 class="names">
-                Logesh 
-                <span>&</span> 
-                Kirthiga
-            </h1>
-            <p class="intro-text" style="margin-bottom: 0;">Invite you to celebrate their engagement</p>
-            
-            <button class="action-trigger" onclick="document.getElementById('date-view').scrollIntoView();">
-                <span class="btn-label">Reveal Schedule</span>
-                <div class="scroll-indicator-line"></div>
-            </button>
-        </div>
-    </section>
-
-    <section class="section-view" id="date-view">
-        <div class="invitation-container">
-            <p class="detail-label">When</p>
-            <div class="divider"></div>
-            <p class="detail-value">Sunday, September 13</p>
-            <p class="address-text" style="font-weight: 500; color: var(--text-main); font-size: 1.1rem; margin-top: 6px;">11:00 AM onwards</p>
-            
-            <p class="countdown-string" id="timerString">00d : 00h : 00m : 00s</p>
-
-            <button class="action-trigger" onclick="document.getElementById('venue-view').scrollIntoView();">
-                <span class="btn-label">View Venue Location</span>
-                <div class="scroll-indicator-line"></div>
-            </button>
-        </div>
-    </section>
-
-    <section class="section-view" id="venue-view">
-        <div class="invitation-container">
-            <p class="detail-label">Where</p>
-            <div class="divider"></div>
-            <p class="detail-value">Thirumurai Dhevaram Padasalai</p>
-            <p class="address-text">
-                78, near Thirunagecharam Shri Sivan temple,<br>
-                Kundrathur, Chennai,<br>
-                Tamil Nadu 600069
-            </p>
-
-            <div class="weather-banner">
-                <span id="weatherIcon">☀️</span>
-                <span id="weatherText">Clear skies expected in Kundrathur</span>
-            </div>
-            
-            <div class="cta-group">
-                <a href="https://maps.app.goo.gl/FcDf8CYGWEapUJxP6" target="_blank" class="btn-solid" onclick="triggerCelebration(event)">Open in Google Maps</a>
-                
-                <button class="btn-outline" onclick="toggleRideDrawer()">Book Ride to Venue</button>
-                
-                <div class="ride-options-drawer" id="rideDrawer">
-                    <a href="https://uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]=12.9981&dropoff[longitude]=80.0964&dropoff[nickname]=Thirumurai%20Dhevaram%20Padasalai" target="_blank" class="ride-btn">Uber App</a>
-                    <a href="https://olaweboperatingsystem.com/book?pickup=my_location&dropoff_lat=12.9981&dropoff_lng=80.0964&dropoff_name=Thirumurai%20Dhevaram%20Padasalai" target="_blank" class="ride-btn">Ola App</a>
-                </div>
-
-                <a href="#" class="btn-outline" onclick="buildCalendarEvent(event)">Add to Calendar</a>
-            </div>
-
-            <p class="footer-note">Can't wait to celebrate with you</p>
-        </div>
-    </section>
-
-    <script>
-        // SUN & MOON AUTOMATIC TIME-OF-DAY THEME DETECTOR
-        function initTimeDetectionTheme() {
-            const currentHour = new Date().getHours();
-            if (currentHour >= 18 || currentHour < 6) {
-                document.documentElement.classList.add('night-mode');
-            }
-        }
-        initTimeDetectionTheme();
-
-        // Dynamic Weather Tracker (Swaps text indicator loops dynamically at night)
-        function initLiveWeatherFrame() {
-            const currentHour = new Date().getHours();
-            const textEl = document.getElementById('weatherText');
-            const iconEl = document.getElementById('weatherIcon');
-            
-            if (currentHour >= 18 || currentHour < 6) {
-                iconEl.innerText = "✨";
-                textEl.innerText = "Pleasant weather expected in Kundrathur";
-            }
-        }
-        initLiveWeatherFrame();
-
-        function openInvitation() {
-            document.body.classList.add('reveal-invite');
-            document.body.style.overflow = "auto"; 
-            confetti({ particleCount: 20, spread: 40, colors: ['#c5a880', '#ffffff'] });
-            togglePlay();
-        }
-
-        const audio = document.getElementById('inviteAudio');
-        const btn = document.getElementById('musicBtn');
-        
-        function togglePlay() {
-            if (audio.paused) {
-                audio.play().catch(e => console.log("Audio gesture delay restriction triggered"));
-                btn.innerText = "Mute Music";
-            } else {
-                audio.pause();
-                btn.innerText = "Play Music";
-            }
-        }
-
-        // SCROLL-TO-BLUR CONTROLLER
-        window.addEventListener('scroll', () => {
-            const scrollDistance = window.scrollY;
-            const viewportHeight = window.innerHeight;
-            const bgElement = document.getElementById('dynamic-bg');
-            
-            let factor = Math.min(scrollDistance / (viewportHeight * 1.2), 1);
-            let dynamicOpacity = 0.30 - (factor * 0.15); 
-            let dynamicBlur = factor * 8; 
-            
-            bgElement.style.opacity = dynamicOpacity;
-            bgElement.style.filter = `grayscale(5%) blur(${dynamicBlur}px)`;
-        });
-
-        // Realtime Countdown Engine tracking seconds live
-        function runCountdown() {
-            const targetedEventDate = new Date("Sep 13, 2026 11:00:00").getTime();
-            
-            setInterval(() => {
-                const liveTimestamp = new Date().getTime();
-                const deltaDifference = targetedEventDate - liveTimestamp;
-                
-                if (deltaDifference < 0) {
-                    document.getElementById("timerString").innerText = "The Celebration Begins";
-                    return;
-                }
-                
-                const days = Math.floor(deltaDifference / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((deltaDifference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((deltaDifference % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((deltaDifference % (1000 * 60)) / 1000);
-                
-                const d = days < 10 ? '0' + days : days;
-                const h = hours < 10 ? '0' + hours : hours;
-                const m = minutes < 10 ? '0' + minutes : minutes;
-                const s = seconds < 10 ? '0' + seconds : seconds;
-                
-                document.getElementById("timerString").innerText = `${d}d : ${h}h : ${m}m : ${s}s`;
-            }, 1000);
-        }
-        runCountdown();
-
-        // Expandable Ride Share Options Selection Panel Function
-        function toggleRideDrawer() {
-            const drawer = document.getElementById('rideDrawer');
-            drawer.classList.toggle('open');
-        }
-
-        function triggerCelebration(event) {
-            event.preventDefault();
-            const destinationUrl = event.target.href;
-            const colorsPalette = document.documentElement.classList.contains('night-mode') ? ['#fcfbfa', '#d9c3a5', '#1b2620'] : ['#1b2620', '#c5a880', '#ffffff'];
-            
-            confetti({ particleCount: 45, spread: 65, colors: colorsPalette });
-            confetti({ particleCount: 45, spread: 65, colors: colorsPalette });
-
-            setTimeout(() => { window.open(destinationUrl, '_blank'); }, 750);
-        }
-
-        function buildCalendarEvent(event) {
-            event.preventDefault();
-            const eventDetails = [
-                'BEGIN:VCALENDAR',
-                'VERSION:2.0',
-                'BEGIN:VEVENT',
-                'URL:' + document.URL,
-                'DTSTART:20260913T053000Z', 
-                'DTEND:20260913T093000Z',
-                'SUMMARY:Logesh & Kirthiga Engagement Celebration',
-                'DESCRIPTION:Join us to celebrate our engagement at Chennai.',
-                'LOCATION:Thirumurai Dhevaram Padasalai, Kundrathur, Chennai, Tamil Nadu 600069',
-                'END:VEVENT',
-                'END:VCALENDAR'
-            ].join('\n');
-
-            const blob = new Blob([eventDetails], { type: 'text/calendar;charset=utf-8;' });
-            const downloadLink = document.createElement('a');
-            downloadLink.href = URL.createObjectURL(blob);
-            downloadLink.setAttribute('download', 'Logesh_Kirthiga_Engagement.ics');
-            document.body.appendChild(downloadLink);
-            downloadLink.click();
-            document.body.removeChild(downloadLink);
-        }
-    </script>
+  <div class="floral-bg" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+  <div class="preloader" id="preloader" aria-label="Loading invitation"><div><div class="preloader__mark">L &amp; K</div><div class="preloader__line"></div></div></div>
+  <div id="envelope" aria-label="Invitation envelope">
+    <div class="envelope-scene"><div class="envelope-card" id="letter"><span>With joy, we invite you</span><p>Logesh &amp; Kirthiga</p></div><div class="envelope-back"></div><div class="envelope-body"></div><div class="envelope-fold"></div><div class="envelope-flap" id="flap"></div><button class="seal" id="seal" aria-label="Open invitation">L &amp; K<small>Open</small></button><div class="seal-hint">Tap the seal to open</div></div>
+  </div>
+  <audio id="invitationMusic" preload="metadata" loop><source src="assets/the-mountain-minimal-joy.mp3" type="audio/mpeg"></audio>
+  <button class="sound" id="sound" type="button" aria-pressed="false">Sound off</button>
+  <main>
+    <section class="section" id="welcome"><article class="card reveal"><p class="eyebrow">Together with their families</p><h1>Logesh<span>&amp;</span>Kirthiga</h1><div class="ornament" aria-hidden="true"><b>❦</b></div><p class="lead">invite you to celebrate the beginning of their beautiful forever</p><p class="script">Engagement celebration</p><a class="scroll-link" href="#when">Reveal the occasion</a></article></section>
+    <section class="section" id="when"><article class="card reveal"><p class="label">The date</p><div class="ornament" aria-hidden="true"><b>❦</b></div><div class="scratch-stage" id="scratchStage"><div class="date-card"><span>Sunday</span><strong>13</strong><span class="month">September<br><i class="year">2026</i></span></div><canvas class="scratch-canvas" id="scratchCanvas" aria-label="Scratch to reveal the date"></canvas><div class="scratch-hint">Scratch to reveal</div></div><p class="time">Ten o’clock in the morning onwards</p><div class="countdown-wrap" id="countdownWrap" aria-hidden="true"><p class="eyebrow" style="margin-top:28px">Counting down to the celebration</p><div class="timer" id="timer" aria-live="polite"><div class="flip"><b>00</b><span>Days</span></div><div class="flip"><b>00</b><span>Hours</span></div><div class="flip"><b>00</b><span>Minutes</span></div><div class="flip"><b>00</b><span>Seconds</span></div></div></div><a class="scroll-link" href="#venue">Discover the venue</a></article></section>
+    <section class="section" id="venue"><article class="card reveal"><p class="label">The gathering</p><div class="ornament" aria-hidden="true"><b>❦</b></div><h2>Thirumurai Dhevaram Padasalai</h2><p class="address">78, near Thirunagecharam Shri Sivan Temple,<br>Kundrathur, Chennai,<br>Tamil Nadu 600069</p><div class="actions"><a class="button primary celebrate" href="https://maps.app.goo.gl/FcDf8CYGWEapUJxP6" target="_blank" rel="noopener">Open in Google Maps</a><button class="button" id="calendarToggle" type="button" aria-expanded="false" aria-controls="calendarMenu">Add to calendar</button><div class="calendar-menu" id="calendarMenu"><a class="button" id="googleCalendar" target="_blank" rel="noopener">Google</a><a class="button" id="outlookCalendar" target="_blank" rel="noopener">Outlook</a><button class="button" id="appleCalendar" type="button">Apple Calendar (.ics)</button><a class="button" id="downloadCalendar">Download .ics</a></div></div><div class="utility-grid"><button class="button" id="copyVenue" type="button">Copy venue</button><button class="button" id="shareInvite" type="button">Share invite</button></div><p class="script">We cannot wait to celebrate with you.</p><a class="scroll-link" href="#concierge">Guest concierge</a></article></section>
+    <section class="section" id="concierge"><article class="card concierge-card reveal"><p class="label">Guest concierge</p><div class="ornament" aria-hidden="true"><b>❦</b></div><h2>Arrive with ease</h2><div class="weather-panel"><div class="weather-icon" id="weatherIcon" aria-hidden="true">☀</div><div><strong id="weatherValue">Checking Kundrathur weather…</strong><span id="weatherNote">A live local update for your journey.</span></div></div><div class="ride-grid"><a class="button primary" href="https://m.uber.com/" target="_blank" rel="noopener">Open Uber</a><a class="button" href="https://www.olacabs.com/" target="_blank" rel="noopener">Open Ola</a></div><p class="concierge-note">Set “Thirumurai Dhevaram Padasalai, Kundrathur” as your destination. The venue awaits.</p></article></section>
+  </main><footer class="footer">Made with love for our favourite people</footer>
+  <script>
+    (() => {
+      'use strict';
+      const eventInfo={title:'Logesh & Kirthiga Engagement Celebration',start:'20260913T043000Z',end:'20260913T083000Z',location:'Thirumurai Dhevaram Padasalai, Kundrathur, Chennai, Tamil Nadu 600069',description:'Join us to celebrate the engagement of Logesh & Kirthiga.'};
+      const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches; let soundOn=false,ctx;
+      const $=s=>document.querySelector(s); const music=$('#invitationMusic'); music.volume=.42; const ensureAudio=()=>{ctx??=new AudioContext();return ctx.resume()}; const playTone=(frequency,duration=.08,type='sine',volume=.045)=>{if(!soundOn)return;const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=frequency;g.gain.setValueAtTime(volume,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+duration)};
+      function setSound(on){soundOn=on;$('#sound').textContent=on?'Sound on':'Sound off';$('#sound').setAttribute('aria-pressed',on);if(on){ensureAudio();music.play().catch(()=>{});playTone(520,.1)}else{music.pause()}}
+      const ics=()=>['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Logesh and Kirthiga//Invitation//EN','BEGIN:VEVENT','UID:logesh-kirthiga-20260913','DTSTAMP:20260718T000000Z','DTSTART:'+eventInfo.start,'DTEND:'+eventInfo.end,'SUMMARY:'+eventInfo.title,'DESCRIPTION:'+eventInfo.description,'LOCATION:'+eventInfo.location,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+      const calendarUrl=(base)=>base+'?'+new URLSearchParams({subject:eventInfo.title,startdt:'2026-09-13T04:30:00Z',enddt:'2026-09-13T08:30:00Z',body:eventInfo.description+' '+eventInfo.location,location:eventInfo.location});
+      $('#googleCalendar').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:eventInfo.title,dates:eventInfo.start+'/'+eventInfo.end,details:eventInfo.description,location:eventInfo.location});
+      $('#outlookCalendar').href=calendarUrl('https://outlook.live.com/calendar/0/deeplink/compose');
+      function downloadICS(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics()],{type:'text/calendar'}));a.download='Logesh-Kirthiga-Engagement.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);playTone(740,.06)}
+      $('#appleCalendar').addEventListener('click',downloadICS); $('#downloadCalendar').addEventListener('click',downloadICS);
+      $('#calendarToggle').addEventListener('click',()=>{const menu=$('#calendarMenu'),opened=menu.classList.toggle('open');$('#calendarToggle').setAttribute('aria-expanded',opened);playTone(540,.05)});
+      const venueText='Thirumurai Dhevaram Padasalai, 78 near Thirunagecharam Shri Sivan Temple, Kundrathur, Chennai, Tamil Nadu 600069';
+      $('#copyVenue').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(venueText);$('#copyVenue').textContent='Venue copied';playTone(740,.08);setTimeout(()=>$('#copyVenue').textContent='Copy venue',1800)}catch{prompt('Copy this venue address:',venueText)}});
+      $('#shareInvite').addEventListener('click',async()=>{const share={title:eventInfo.title,text:'Join us at '+eventInfo.location,url:location.href};try{if(navigator.share){await navigator.share(share)}else{await navigator.clipboard.writeText(location.href);$('#shareInvite').textContent='Link copied';setTimeout(()=>$('#shareInvite').textContent='Share invite',1800)}playTone(740,.08)}catch{}});
+      $('#sound').addEventListener('click',()=>setSound(!soundOn));
+      function petals(){for(let i=0;i<30;i++){const p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.transform=`rotate(${Math.random()*360}deg)`;document.body.append(p);const duration=1800+Math.random()*1300;p.animate([{transform:p.style.transform,opacity:1},{transform:`translate(${(Math.random()-.5)*180}px,110vh) rotate(${400+Math.random()*400}deg)`,opacity:0}],{duration,easing:'cubic-bezier(.2,.7,.35,1)'}).finished.then(()=>p.remove())}}
+      function openEnvelope(){const e=$('#envelope');$('#seal').disabled=true;setSound(true);playTone(118,.24,'sawtooth',.08);if(window.gsap&&!reduced){const tl=gsap.timeline({onComplete:()=>{e.classList.add('is-open');document.body.classList.add('ready');petals()}});tl.to('#seal',{scale:1.18,duration:.13}).to('#seal',{scale:.15,opacity:0,duration:.35,ease:'back.in(2)'}).to('#flap',{rotationX:-178,duration:.95,ease:'power3.inOut'},'<').to('#letter',{y:-175,duration:.9,ease:'power3.out'},'-.42').to('.envelope-scene',{y:-80,opacity:0,duration:.55},'-.1')}else{e.classList.add('is-open');document.body.classList.add('ready');petals()}}
+      $('#seal').addEventListener('click',openEnvelope);
+      function setupScratch(){const stage=$('#scratchStage'),canvas=$('#scratchCanvas'),c=canvas.getContext('2d');let drawing=false,last,strokes=0,revealed=false;const reveal=()=>{if(revealed)return;revealed=true;stage.classList.add('revealed');$('#countdownWrap').classList.add('visible');$('#countdownWrap').setAttribute('aria-hidden','false');playTone(740,.12)};const drawCover=()=>{const box=stage.getBoundingClientRect(),dpr=devicePixelRatio||1;canvas.width=box.width*dpr;canvas.height=box.height*dpr;c.setTransform(dpr,0,0,dpr,0,0);const g=c.createLinearGradient(0,0,box.width,box.height);g.addColorStop(0,'#d7bd87');g.addColorStop(.5,'#f4e5c5');g.addColorStop(1,'#b88b53');c.fillStyle=g;c.fillRect(0,0,box.width,box.height);c.strokeStyle='rgba(95,65,31,.25)';for(let i=0;i<box.width;i+=16){c.beginPath();c.moveTo(i,0);c.lineTo(i-36,box.height);c.stroke()}};const point=e=>{const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};const scratch=e=>{if(!drawing)return;e.preventDefault();const p=point(e);c.globalCompositeOperation='destination-out';c.lineWidth=38;c.lineCap='round';c.beginPath();c.moveTo(last.x,last.y);c.lineTo(p.x,p.y);c.stroke();last=p;strokes++;if(strokes>14)reveal()};canvas.addEventListener('pointerdown',e=>{drawing=true;last=point(e);canvas.setPointerCapture(e.pointerId);scratch(e)});canvas.addEventListener('pointermove',scratch);['pointerup','pointercancel','pointerleave'].forEach(type=>canvas.addEventListener(type,()=>drawing=false));drawCover();addEventListener('resize',drawCover,{passive:true})} setupScratch();
+      const weatherCodes={0:['☀','Clear skies'],1:['⛅','Mostly clear'],2:['⛅','Partly cloudy'],3:['☁','Overcast'],45:['〰','Misty'],51:['🌦','Light drizzle'],61:['🌧','Rain showers'],80:['🌧','Showers'],95:['⚡','Thunderstorms']};fetch('https://api.open-meteo.com/v1/forecast?latitude=12.9981&longitude=80.0964&current=temperature_2m,weather_code').then(r=>r.ok?r.json():Promise.reject()).then(data=>{const current=data.current,condition=weatherCodes[current.weather_code]||['☀','Comfortable conditions'];$('#weatherIcon').textContent=condition[0];$('#weatherValue').textContent=Math.round(current.temperature_2m)+'°C · '+condition[1];$('#weatherNote').textContent='Kundrathur right now — a live local update for your journey.'}).catch(()=>{$('#weatherValue').textContent='Kundrathur travel update';$('#weatherNote').textContent='Please check your preferred weather service closer to departure.'});
+      function countdown(){const diff=Math.max(0,new Date('2026-09-13T10:00:00+05:30')-Date.now());const values=[Math.floor(diff/864e5),Math.floor(diff/36e5)%24,Math.floor(diff/6e4)%60,Math.floor(diff/1e3)%60];[...$('#timer').querySelectorAll('b')].forEach((n,i)=>n.textContent=String(values[i]).padStart(2,'0'))} countdown();setInterval(countdown,1000);
+      document.querySelectorAll('.celebrate').forEach(a=>a.addEventListener('click',petals));
+      window.addEventListener('load',()=>{setTimeout(()=>$('#preloader').classList.add('done'),350);if(window.gsap&&!reduced){gsap.registerPlugin(ScrollTrigger);gsap.utils.toArray('.reveal').forEach(el=>gsap.from(el,{y:34,opacity:0,duration:.9,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 82%',once:true}}))}});
+    })();
+  </script>
 </body>
 </html>

@@ -367,7 +367,8 @@
       cursor: pointer;
       z-index: 6; /* Foreground layer: text glides behind these gently swaying lamps! */
       transform-origin: top center;
-      will-change: transform;
+      translate: calc(var(--tilt-x, 0) * 9px) var(--lamp-py, 0px);
+      will-change: transform, translate;
       transition: filter 0.3s ease;
     }
     .hanging-lamp:hover {
@@ -1987,7 +1988,7 @@
         </p>
       </div>
 
-      <div class="palace-skyline-fg">
+      <div class="palace-skyline-fg" id="palaceSkylineFg">
         <img src="assets/palace-night-facade.webp" alt="Illuminated Royal Palace Skyline" loading="lazy">
       </div>
 
@@ -2178,12 +2179,15 @@
         setTimeout(initScratchAltar, 200);
       };
 
-      /* ===== 3. SMOOTH PARALLAX DEPTH, SPOTLIGHT & GYROSCOPE 3D DIORAMA ===== */
+      /* ===== 3. MULTI-LAYER 60FPS PARALLAX DEPTH, SPOTLIGHT & GYROSCOPE DIORAMA ===== */
       const heroTextPlane = document.getElementById('heroTextPlane');
       const durbarPavilion = document.getElementById('durbarPavilion');
+      const celestialMandala = document.querySelector('.celestial-mandala');
+      const palaceSkylineFg = document.getElementById('palaceSkylineFg');
       const footerDepthBlock = document.getElementById('footerDepthBlock');
       const sceneNight = document.getElementById('sceneNight');
       const depthNodes = Array.from(document.querySelectorAll('[data-reveal-depth]'));
+      const parallaxLamps = Array.from(document.querySelectorAll('.hanging-lamp'));
 
       let smoothedScroll = window.scrollY || 0;
       let targetTiltX = 0, targetTiltY = 0;
@@ -2246,32 +2250,55 @@
 
         const vh = window.innerHeight || 800;
 
-        // 1. Hero Text sinks softly BEHIND the Durbar Pavilion dome & rosewood arches + 3D Diorama Tilt
-        if (heroTextPlane && durbarPavilion) {
-          const heroProgress = Math.max(0, Math.min(1, smoothedScroll / 540));
-          const sinkY = heroProgress * 210;
-          const textScale = 1 - heroProgress * 0.06;
-          heroTextPlane.style.transform = `translate3d(${(-smoothTiltX * 8).toFixed(1)}px, ${sinkY.toFixed(1)}px, 0) scale(${textScale.toFixed(4)})`;
-          heroTextPlane.style.opacity = String(Math.max(0.18, 1 - heroProgress * 0.8));
-
-          const pavLift = -heroProgress * 12;
-          durbarPavilion.style.transform = `translate3d(${(smoothTiltX * 7).toFixed(1)}px, ${(pavLift + smoothTiltY * 5).toFixed(1)}px, 0)`;
+        // 0. Celestial Mandala drifts & rotates slower in deep background
+        if (celestialMandala) {
+          const mandalaY = Math.min(260, smoothedScroll * 0.24);
+          const mandalaRot = smoothedScroll * 0.04;
+          const audioPulse = parseFloat(royalScroll.style.getPropertyValue('--audio-pulse') || '0') || 0;
+          const mandalaScale = 1 + audioPulse * 0.035;
+          celestialMandala.style.transform = `translate3d(-50%, ${mandalaY.toFixed(1)}px, 0) rotate(${mandalaRot.toFixed(2)}deg) scale(${mandalaScale.toFixed(4)})`;
         }
 
-        // 2. Deeper Chapter Titles glide smoothly from behind Durbar steps & swaying lamps
+        // 1. Hero Text sinks deeper BEHIND Durbar Pavilion while Pavilion dollies slightly forward
+        if (heroTextPlane && durbarPavilion) {
+          const heroProgress = Math.max(0, Math.min(1, smoothedScroll / 540));
+          const sinkY = heroProgress * 225;
+          const textScale = 1 - heroProgress * 0.07;
+          heroTextPlane.style.transform = `translate3d(${(-smoothTiltX * 9).toFixed(1)}px, ${sinkY.toFixed(1)}px, 0) scale(${textScale.toFixed(4)})`;
+          heroTextPlane.style.opacity = String(Math.max(0.16, 1 - heroProgress * 0.82));
+
+          const pavLift = -heroProgress * 28;
+          const pavScale = 1 + heroProgress * 0.032;
+          durbarPavilion.style.transform = `translate3d(${(smoothTiltX * 8).toFixed(1)}px, ${(pavLift + smoothTiltY * 6).toFixed(1)}px, 0) scale(${pavScale.toFixed(4)})`;
+        }
+
+        // 2. Foreground Hanging Brass Lamps glide faster in front of walls & headings
+        for (const lamp of parallaxLamps) {
+          const rect = lamp.getBoundingClientRect();
+          const norm = Math.max(-1, Math.min(1, (rect.top - vh * 0.35) / vh));
+          const lampOffset = -norm * 32;
+          lamp.style.setProperty('--lamp-py', `${lampOffset.toFixed(1)}px`);
+        }
+
+        // 3. Deeper Chapter Titles glide smoothly from behind Durbar steps & swaying lamps
         for (const el of depthNodes) {
           const rect = el.getBoundingClientRect();
           const norm = Math.max(-1, Math.min(1, (rect.top - vh * 0.42) / vh));
-          const offsetY = norm * 36;
+          const offsetY = norm * 42;
           el.style.transform = `translate3d(0, ${offsetY.toFixed(1)}px, 0)`;
         }
 
-        // 3. Night Horizon Blessing recedes behind Illuminated Palace Skyline
+        // 4. Night Horizon Blessing recedes behind rising Illuminated Palace Skyline
         if (sceneNight && footerDepthBlock) {
           const frect = sceneNight.getBoundingClientRect();
           const fNorm = Math.max(0, Math.min(1, 1 - (frect.top / vh)));
-          const sink = (1 - fNorm) * 26;
+          const sink = (1 - fNorm) * 44;
           footerDepthBlock.style.transform = `translate3d(0, ${sink.toFixed(1)}px, 0)`;
+          if (palaceSkylineFg) {
+            const skyLift = (1 - fNorm) * 18;
+            const skyScale = 1 + fNorm * 0.024;
+            palaceSkylineFg.style.transform = `translate3d(0, ${skyLift.toFixed(1)}px, 0) scale(${skyScale.toFixed(4)})`;
+          }
         }
 
         requestAnimationFrame(updateDepthFlow);

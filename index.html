@@ -37,7 +37,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Aboreto&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 
+  <!-- Zero-flash URL Parameter Gate (?invite=wedding) before first paint -->
+  <script>
+    const isWeddingInvite = new URLSearchParams(window.location.search).get('invite') === 'wedding';
+    if (isWeddingInvite) document.documentElement.classList.add('has-wedding');
+  </script>
+
   <style>
+    /* ==========================================================================
+       0. ?invite=wedding GATING (STRICTLY HIDDEN BY DEFAULT BEFORE FIRST PAINT)
+       ========================================================================== */
+    .wedding-only { display: none !important; }
+    html.has-wedding .wedding-only { display: block !important; }
+    html.has-wedding .wedding-only--inline { display: inline-flex !important; }
+
     /* ==========================================================================
        1. DESIGN SYSTEM: MIDNIGHT OXBLOOD, MYSORE ROSEWOOD & ANTIQUE ZARI
        ========================================================================== */
@@ -764,6 +777,64 @@
     .altar-card.revealed .date-secret {
       opacity: 1;
       transform: scale(1);
+    }
+    .muhurtham-card {
+      position: relative;
+      z-index: 4;
+      width: min(100%, 360px);
+      margin: 12px auto 14px;
+      padding: 24px 20px 22px;
+      border-radius: 170px 170px 18px 18px;
+      border: 1.5px solid rgba(217, 182, 114, 0.72);
+      background: radial-gradient(circle at 50% 34%, rgba(56, 17, 30, 0.94), rgba(18, 6, 11, 0.98));
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 6px rgba(217, 182, 114, 0.14);
+      text-align: center;
+    }
+    .muhurtham-card .date-day {
+      color: var(--brass);
+      margin-bottom: 4px;
+    }
+    .muhurtham-card .date-num {
+      color: var(--brass-soft);
+      font-size: 3.1rem;
+      line-height: 1;
+    }
+    .muhurtham-card .date-month {
+      color: var(--ivory);
+      font-size: 1.4rem;
+    }
+    .muhurtham-card .date-year {
+      color: rgba(250, 242, 228, 0.78);
+    }
+    .muhurtham-card .date-time {
+      margin-top: 8px;
+      color: var(--brass-soft);
+      border-top: 1px solid rgba(217, 182, 114, 0.35);
+      border-bottom: 1px solid rgba(217, 182, 114, 0.35);
+      display: inline-block;
+      padding: 4px 12px;
+    }
+    .muhurtham-venue-tag {
+      margin-top: 10px;
+      font-family: var(--serif);
+      font-size: 0.98rem;
+      line-height: 1.35;
+      color: rgba(250, 242, 228, 0.86);
+    }
+    .countdown-label {
+      font-family: var(--sans);
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 6px;
+    }
+    .wedding-venue-block {
+      position: relative;
+      z-index: 4;
+      margin-bottom: 26px;
     }
     .date-day {
       font-family: var(--royal);
@@ -1665,7 +1736,7 @@
     <div class="gate-arch">
       <p class="gate-eyebrow">An invitation to celebrate</p>
       <p class="gate-names">Logesh &amp; Kirthiga</p>
-      <p class="gate-sub">Wedding Reception · Chennai</p>
+      <p class="gate-sub" id="gateSub">Wedding Reception · Chennai</p>
 
       <button class="seal-button" id="sealButton" type="button" aria-label="Tap to enter the Durbar" onclick="openRoyalScroll()">
         <span class="seal-emblem-ring">
@@ -1722,7 +1793,7 @@
           <span>Kirthiga</span>
         </h1>
         <p class="hero-invite-sub">cordially invite you to celebrate their</p>
-        <div class="hero-pill">Wedding Reception</div>
+        <div class="hero-pill" id="heroPill">Wedding Reception</div>
         <div>
           <span class="scroll-hint-inline">
             <span>Scroll gently down</span>
@@ -1751,11 +1822,33 @@
         <div class="thread-knot" aria-hidden="true">
           <svg viewBox="0 0 46 20" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 10h15M29 10h15M23 3l6 7-6 7-6-7z"/></svg>
         </div>
-        <p class="chapter-eyebrow">The Date</p>
-        <h2 class="chapter-heading zari-title">Hidden in Gold</h2>
-        <p class="chapter-copy">
+        <p class="chapter-eyebrow" id="dateEyebrow">The Date</p>
+        <h2 class="chapter-heading zari-title" id="dateHeading">Hidden in Gold</h2>
+        <p class="chapter-copy" id="dateCopy">
           Brush away the woven zari gold leaf below to unveil the evening we gather together.
         </p>
+      </div>
+
+      <!-- Wedding Muhurtham Date Card & Live Countdown (Shown ONLY for ?invite=wedding) -->
+      <div class="wedding-only" id="weddingDateSection" style="margin-bottom: 24px;">
+        <div class="muhurtham-card" id="muhurthamCard">
+          <p class="chapter-eyebrow" style="margin-bottom: 10px;">Wedding Muhurtham</p>
+          <div class="date-day">Wednesday</div>
+          <div class="date-num">20</div>
+          <div class="date-month">January</div>
+          <div class="date-year">2027</div>
+          <div class="date-time">5:00 AM – 6:00 AM</div>
+          <p class="muhurtham-venue-tag">Arupadai Veedu Marriage Hall<br>Kundrathur Murugan Temple, Chennai</p>
+        </div>
+        <p class="countdown-label" style="margin-top: 14px;">Countdown to Wedding Muhurtham</p>
+        <div class="countdown-grid" id="weddingCountdownGrid" style="margin-bottom: 8px;">
+          <div class="cd-cell"><b id="wed-cd-days">—</b><small>Days</small></div>
+          <div class="cd-cell"><b id="wed-cd-hours">—</b><small>Hours</small></div>
+          <div class="cd-cell"><b id="wed-cd-mins">—</b><small>Mins</small></div>
+          <div class="cd-cell"><b id="wed-cd-secs">—</b><small>Secs</small></div>
+        </div>
+        <div class="zari-divider" style="margin: 18px auto 12px;"></div>
+        <p class="chapter-eyebrow" style="margin-bottom: 4px;">Wedding Reception</p>
       </div>
 
       <div class="altar-card" id="altarCard">
@@ -1773,7 +1866,7 @@
       <button class="scratch-skip" id="revealDateBtn" type="button" onclick="revealGoldDate()">Reveal without scratching</button>
 
       <div class="unlocked-actions" id="unlockedActions">
-        <p class="chapter-eyebrow" style="margin-bottom: 4px;">The Date is Yours</p>
+        <p class="chapter-eyebrow" id="receptionCountdownLabel" style="margin-bottom: 4px;">The Date is Yours</p>
         <div class="countdown-grid" id="countdownGrid">
           <div class="cd-cell"><b id="cd-days">—</b><small>Days</small></div>
           <div class="cd-cell"><b id="cd-hours">—</b><small>Hours</small></div>
@@ -1885,7 +1978,7 @@
           <blockquote class="union-overlay-quote">
             “As we begin a beautiful new chapter together, your presence and blessings would make our celebration complete.”
           </blockquote>
-          <p class="union-meta-line">23 January 2027 · 6:30 PM · Saligramam, Chennai</p>
+          <p class="union-meta-line" id="unionMetaLine">23 January 2027 · 6:30 PM · Saligramam, Chennai</p>
           <span class="union-hands-cue" id="unionHandsCue">Touch to Illuminate the Promise</span>
         </div>
       </div>
@@ -1893,11 +1986,46 @@
 
     <!-- ACT IV: THE VENUE & LIVE SALIGRAMAM WEATHER (NO RSVP) -->
     <section class="flow-chapter" id="sceneVenue">
+      <!-- Wedding Muhurtham Venue (Shown ONLY for ?invite=wedding) -->
+      <div class="wedding-only wedding-venue-block" id="weddingVenueBlock">
+        <div class="depth-behind" data-reveal-depth>
+          <div class="thread-knot" aria-hidden="true">
+            <svg viewBox="0 0 46 20" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 10h15M29 10h15M23 3l6 7-6 7-6-7z"/></svg>
+          </div>
+          <p class="chapter-eyebrow">Wedding Muhurtham Venue</p>
+          <h2 class="chapter-heading zari-title" style="font-size: clamp(1.9rem, 6.2vw, 2.55rem);">Arupadai Veedu Marriage Hall</h2>
+          <p class="chapter-copy">
+            Join us for the sacred early-morning Muhurtham blessings at Kundrathur Murugan Temple.
+          </p>
+        </div>
+
+        <div class="venue-map-frame">
+          <iframe
+            src="https://maps.google.com/maps?q=Arupadai%20Veedu%20Marriage%20Hall%2C%20Kundrathur%20Murugan%20Temple%2C%20Service%20Rd%2C%20Kundrathur%2C%20Tamil%20Nadu%20600069&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+            title="Google Map showing Arupadai Veedu Marriage Hall, Kundrathur Murugan Temple, Chennai"
+            loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+        <div class="venue-address-box">
+          <strong>Arupadai Veedu Marriage Hall</strong>
+          <p>Kundrathur Murugan Temple · Service Rd,<br>Kundrathur, Sikkarayapuram,<br>Kunrattur, Tamil Nadu – 600069</p>
+          <div class="venue-metro-badge" aria-label="Nearest Metro Station to Kundrathur">
+            <span aria-hidden="true">🚇</span>
+            <span>Nearest Metro: <strong>Meenambakkam / St. Thomas Mount</strong> (~9–10 km · ~25 mins by cab/auto)</span>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-bottom: 12px;">
+          <a class="royal-btn" href="https://share.google/5yqojUl5GdtwX3bAE" target="_blank" rel="noopener">Muhurtham Maps →</a>
+        </div>
+        <div class="zari-divider" style="margin: 30px auto 12px;"></div>
+      </div>
+
       <div class="depth-behind" data-reveal-depth>
         <div class="thread-knot" aria-hidden="true">
           <svg viewBox="0 0 46 20" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 10h15M29 10h15M23 3l6 7-6 7-6-7z"/></svg>
         </div>
-        <p class="chapter-eyebrow">The Venue</p>
+        <p class="chapter-eyebrow" id="venueEyebrow">The Venue</p>
         <h2 class="chapter-heading zari-title">Golden Paradise</h2>
         <p class="chapter-copy">
           Join us under warm royal hospitality for an unforgettable evening of music and dining in Chennai.
@@ -2022,28 +2150,39 @@
       <button class="dialog__x" type="button" aria-label="Close dialog" onclick="closeDetailsModal()">
         <svg viewBox="0 0 24 24"><path stroke-width="1.8" d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
-      <p class="chapter-eyebrow">The Celebration</p>
+      <p class="chapter-eyebrow" id="detailsEyebrow">The Celebration</p>
       <h2 class="chapter-heading zari-title" id="detailsTitle" style="font-size: 2rem;">Golden Paradise</h2>
-      <p style="font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass-soft);">Saligramam, Chennai</p>
+      <p id="detailsSubtitle" style="font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass-soft);">Saligramam, Chennai</p>
 
       <div class="details-list">
+        <!-- Muhurtham Rows (Shown ONLY for ?invite=wedding) -->
+        <div class="details-row wedding-only" id="detailsWedEventRow" style="text-align: left;">
+          <div style="display:flex; justify-content:space-between; gap:12px;">
+            <span>Wedding Muhurtham</span>
+            <div style="text-align:right;">
+              <b style="display: block;">Wed, 20 January 2027 · 5:00 AM – 6:00 AM</b>
+              <small style="display: block; color: rgba(250,242,228,0.82); font-size: 0.9rem;">Arupadai Veedu Marriage Hall, Kundrathur Murugan Temple, Service Rd, Tamil Nadu – 600069</small>
+              <small style="display: block; color: var(--brass); font-size: 0.82rem; margin-top: 2px;">Nearest Metro: Meenambakkam / St. Thomas Mount (~9–10 km)</small>
+            </div>
+          </div>
+        </div>
         <div class="details-row">
-          <span>Date</span>
+          <span id="detailsRecDateLabel">Date</span>
           <b>Saturday, 23 January 2027</b>
         </div>
         <div class="details-row">
-          <span>Time</span>
+          <span id="detailsRecTimeLabel">Time</span>
           <b>6:30 PM onwards</b>
         </div>
         <div class="details-row">
-          <span>Venue</span>
+          <span id="detailsRecVenueLabel">Venue</span>
           <div>
             <b style="display: block;">Golden Paradise</b>
             <small style="display: block; color: rgba(250,242,228,0.82); font-size: 0.9rem;">Shop No. 10, 6, 80 Feet Road, Sathya Garden, Saligramam, Chennai – 600093</small>
           </div>
         </div>
         <div class="details-row">
-          <span>Nearest Metro</span>
+          <span id="detailsRecMetroLabel">Nearest Metro</span>
           <div>
             <b style="display: block;">Vadapalani Metro Station</b>
             <small style="display: block; color: rgba(250,242,228,0.82); font-size: 0.9rem;">Chennai Metro Green Line · ~1.7 km (~5 mins by auto/cab)</small>
@@ -2052,9 +2191,12 @@
       </div>
 
       <div class="dialog-actions">
+        <a class="royal-btn wedding-only wedding-only--inline" id="gCalWedBtn" href="#" target="_blank" rel="noopener" style="width: 100%;">Add Wedding to Calendar</a>
+        <button class="royal-btn--outline wedding-only wedding-only--inline" id="icsWedDownloadBtn" type="button" style="width: 100%;" onclick="downloadICS('wedding')">Wedding Apple / Outlook (.ics)</button>
         <a class="royal-btn" id="gCalBtn" href="#" target="_blank" rel="noopener" style="width: 100%;">Google Calendar</a>
-        <button class="royal-btn--outline" id="icsDownloadBtn" type="button" style="width: 100%;" onclick="downloadICS()">Apple / Outlook (.ics)</button>
-        <a class="royal-btn--outline" href="https://www.google.com/maps/search/?api=1&amp;query=Golden%20Paradise%2C%20Sathya%20Garden%2C%20Saligramam%2C%20Chennai%20600093" target="_blank" rel="noopener" style="width: 100%;">Open in Google Maps</a>
+        <button class="royal-btn--outline" id="icsDownloadBtn" type="button" style="width: 100%;" onclick="downloadICS('reception')">Apple / Outlook (.ics)</button>
+        <a class="royal-btn--outline wedding-only wedding-only--inline" href="https://share.google/5yqojUl5GdtwX3bAE" target="_blank" rel="noopener" style="width: 100%;">Open Muhurtham in Maps</a>
+        <a class="royal-btn--outline" id="dialogRecMapsBtn" href="https://www.google.com/maps/search/?api=1&amp;query=Golden%20Paradise%2C%20Sathya%20Garden%2C%20Saligramam%2C%20Chennai%20600093" target="_blank" rel="noopener" style="width: 100%;">Open in Google Maps</a>
         <button class="royal-btn--outline" id="dialogCopyAddressBtn" type="button" style="width: 100%;" onclick="copyVenueAddress()">Copy Address</button>
       </div>
     </div>
@@ -2092,6 +2234,39 @@
         address: "Shop No. 10, 6, 80 Feet Road, Sathya Garden, Saligramam, Chennai – 600093",
         targetIso: "2027-01-23T18:30:00+05:30"
       };
+      const WEDDING_EVENT = {
+        title: "Logesh & Kirthiga · Wedding Muhurtham",
+        start: "20270120T050000",
+        end: "20270120T060000",
+        venue: "Arupadai Veedu Marriage Hall, Kundrathur Murugan Temple",
+        address: "Arupadai Veedu Marriage Hall, Kundrathur Murugan Temple, Service Rd, Kundrathur, Sikkarayapuram, Kunrattur, Tamil Nadu 600069",
+        targetIso: "2027-01-20T05:00:00+05:30"
+      };
+
+      /* Apply Wedding + Reception copy updates strictly when ?invite=wedding is present */
+      if (isWeddingInvite) {
+        document.title = 'Logesh & Kirthiga · Wedding & Reception Invitation';
+        const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        setTxt('gateSub', 'Wedding & Reception · Chennai');
+        setTxt('heroPill', 'Wedding & Reception');
+        setTxt('dateEyebrow', 'The Celebrations');
+        setTxt('dateCopy', 'Join us for the auspicious Wedding Muhurtham, and brush away the gold leaf below to unveil our Reception evening.');
+        setTxt('receptionCountdownLabel', 'Countdown to Wedding Reception');
+        setTxt('unionMetaLine', '20 Jan (Kundrathur) & 23 Jan 2027 (Saligramam)');
+        setTxt('venueEyebrow', 'Wedding Reception Venue');
+        setTxt('detailsEyebrow', 'The Celebrations');
+        setTxt('detailsTitle', 'Wedding & Reception');
+        setTxt('detailsSubtitle', 'Kundrathur & Saligramam · Chennai');
+        setTxt('detailsRecDateLabel', 'Reception Date');
+        setTxt('detailsRecTimeLabel', 'Reception Time');
+        setTxt('detailsRecVenueLabel', 'Reception Venue');
+        setTxt('detailsRecMetroLabel', 'Reception Metro');
+        setTxt('gCalBtn', 'Add Reception to Calendar');
+        setTxt('icsDownloadBtn', 'Reception Apple / Outlook (.ics)');
+        setTxt('dialogRecMapsBtn', 'Open Reception in Maps');
+        const footerSignoff = document.querySelector('.footer-signoff');
+        if (footerSignoff) footerSignoff.textContent = 'Logesh & Kirthiga · 20 & 23 January 2027 · Chennai';
+      }
 
       const isMutedEnvironment =
         new URLSearchParams(window.location.search).has('muted') ||
@@ -2438,19 +2613,27 @@
         canvas.addEventListener('pointercancel', stopDrawing);
       }
 
-      /* ===== 5. LIVE COUNTDOWN ===== */
-      function updateCountdown() {
-        const target = new Date(EVENT.targetIso).getTime();
+      /* ===== 5. LIVE COUNTDOWNS (MUHURTHAM & RECEPTION) ===== */
+      function setCountdownCells(iso, prefix) {
+        const daysEl = document.getElementById(prefix + 'days');
+        if (!daysEl) return;
+        const target = new Date(iso).getTime();
         const diff = Math.max(0, target - Date.now());
         const d = Math.floor(diff / 86400000);
         const h = Math.floor((diff % 86400000) / 3600000);
         const m = Math.floor((diff % 3600000) / 60000);
         const s = Math.floor((diff % 60000) / 1000);
         const pad = n => String(n).padStart(2, '0');
-        document.getElementById('cd-days').textContent = pad(d);
-        document.getElementById('cd-hours').textContent = pad(h);
-        document.getElementById('cd-mins').textContent = pad(m);
-        document.getElementById('cd-secs').textContent = pad(s);
+        daysEl.textContent = pad(d);
+        document.getElementById(prefix + 'hours').textContent = pad(h);
+        document.getElementById(prefix + 'mins').textContent = pad(m);
+        document.getElementById(prefix + 'secs').textContent = pad(s);
+      }
+      function updateCountdown() {
+        setCountdownCells(EVENT.targetIso, 'cd-');
+        if (isWeddingInvite) {
+          setCountdownCells(WEDDING_EVENT.targetIso, 'wed-cd-');
+        }
       }
       updateCountdown();
       setInterval(updateCountdown, 1000);
@@ -2860,18 +3043,35 @@
       const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(EVENT.title)}&dates=${EVENT.start}/${EVENT.end}&details=${encodeURIComponent("Wedding Reception of Logesh & Kirthiga at Golden Paradise, Saligramam, Chennai.")}&location=${encodeURIComponent(EVENT.address)}`;
       document.getElementById('gCalBtn').href = gcalUrl;
 
-      window.downloadICS = function() {
+      const gcalWedBtn = document.getElementById('gCalWedBtn');
+      if (gcalWedBtn) {
+        gcalWedBtn.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(WEDDING_EVENT.title)}&dates=${WEDDING_EVENT.start}/${WEDDING_EVENT.end}&details=${encodeURIComponent("Wedding Muhurtham of Logesh & Kirthiga at Arupadai Veedu Marriage Hall, Kundrathur Murugan Temple, Chennai.")}&location=${encodeURIComponent(WEDDING_EVENT.address)}`;
+      }
+
+      window.downloadICS = function(kind = 'reception') {
+        const isWed = kind === 'wedding' && isWeddingInvite;
+        const ev = isWed ? WEDDING_EVENT : EVENT;
+        const desc = isWed
+          ? 'Wedding Muhurtham of Logesh & Kirthiga at Arupadai Veedu Marriage Hall, Kundrathur Murugan Temple, Chennai.'
+          : 'Wedding Reception of Logesh & Kirthiga at Golden Paradise, Saligramam, Chennai.';
+        const uid = isWed
+          ? 'logesh-kirthiga-muhurtham-2027@kundrathur'
+          : 'logesh-kirthiga-reception-2027@goldenparadise';
+        const fname = isWed
+          ? 'Logesh-Kirthiga-Wedding-Muhurtham.ics'
+          : 'Logesh-Kirthiga-Wedding-Reception.ics';
+
         const ics = [
           'BEGIN:VCALENDAR',
           'VERSION:2.0',
-          'PRODID:-//LogeshAndKirthiga//WeddingReception//EN',
+          'PRODID:-//LogeshAndKirthiga//WeddingInvitation//EN',
           'BEGIN:VEVENT',
-          'UID:logesh-kirthiga-reception-2027@goldenparadise',
-          'DTSTART;TZID=Asia/Kolkata:' + EVENT.start,
-          'DTEND;TZID=Asia/Kolkata:' + EVENT.end,
-          'SUMMARY:' + EVENT.title,
-          'DESCRIPTION:Wedding Reception of Logesh & Kirthiga at Golden Paradise, Saligramam, Chennai.',
-          'LOCATION:' + EVENT.address,
+          'UID:' + uid,
+          'DTSTART;TZID=Asia/Kolkata:' + ev.start,
+          'DTEND;TZID=Asia/Kolkata:' + ev.end,
+          'SUMMARY:' + ev.title,
+          'DESCRIPTION:' + desc,
+          'LOCATION:' + ev.address,
           'END:VEVENT',
           'END:VCALENDAR'
         ].join('\r\n');
@@ -2879,7 +3079,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'Logesh-Kirthiga-Wedding-Reception.ics';
+        a.download = fname;
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -2887,27 +3087,32 @@
       };
 
       window.copyVenueAddress = function() {
+        const text = isWeddingInvite
+          ? `Wedding Muhurtham: ${WEDDING_EVENT.address}\n\nWedding Reception: ${EVENT.address}`
+          : EVENT.address;
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(EVENT.address).catch(() => {});
+          navigator.clipboard.writeText(text).catch(() => {});
         }
       };
 
+      const cleanBaseUrl = `${window.location.origin}${window.location.pathname}`;
+      const shareUrl = isWeddingInvite ? `${cleanBaseUrl}?invite=wedding` : cleanBaseUrl;
       const shareMsg = encodeURIComponent(
-        `*Logesh & Kirthiga · Wedding Reception*\n\n` +
-        `Together with their families, Logesh & Kirthiga cordially invite you to celebrate their Wedding Reception at *Golden Paradise, Saligramam, Chennai*.\n\n` +
-        `The date is hidden in gold — open the invitation and scratch to uncover it:\n${window.location.href}`
+        isWeddingInvite
+          ? `*Logesh & Kirthiga · Wedding & Reception*\n\nTogether with their families, Logesh & Kirthiga cordially invite you to bless their Wedding Muhurtham (20 Jan 2027, Kundrathur) and celebrate their Wedding Reception (23 Jan 2027, Saligramam, Chennai).\n\nOpen the invitation:\n${shareUrl}`
+          : `*Logesh & Kirthiga · Wedding Reception*\n\nTogether with their families, Logesh & Kirthiga cordially invite you to celebrate their Wedding Reception at *Golden Paradise, Saligramam, Chennai*.\n\nThe date is hidden in gold — open the invitation and scratch to uncover it:\n${shareUrl}`
       );
       document.getElementById('shareWhatsAppBtn').href = `https://api.whatsapp.com/send?text=${shareMsg}`;
 
       window.copyShareLink = function() {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(window.location.href).then(() => {
+          navigator.clipboard.writeText(shareUrl).then(() => {
             closeShareModal();
           }).catch(() => {});
         }
       };
 
-      /* ===== 9. ONE-TAP DOWNLOADABLE ROYAL RECEPTION KEEPSAKE PASS (PNG) ===== */
+      /* ===== 9. ONE-TAP DOWNLOADABLE ROYAL KEEPSAKE PASS (PNG) ===== */
       window.downloadKeepsakePass = function() {
         const btn = document.getElementById('downloadPassBtn');
         if (btn) btn.textContent = 'Preparing Keepsake Pass...';
@@ -2928,7 +3133,7 @@
           pctx.fillRect(0, 0, W, H);
 
           // Soft ambient top glow
-          const rad = pctx.createRadialGradient(W / 2, 410, 40, W / 2, 410, 390);
+          const rad = pctx.createRadialGradient(W / 2, isWeddingInvite ? 330 : 410, 40, W / 2, isWeddingInvite ? 330 : 410, 390);
           rad.addColorStop(0, 'rgba(229, 178, 86, 0.22)');
           rad.addColorStop(1, 'rgba(229, 178, 86, 0)');
           pctx.fillStyle = rad;
@@ -2942,19 +3147,26 @@
           pctx.lineWidth = 1.5;
           pctx.strokeRect(50, 50, W - 100, H - 100);
 
-          // Header eyebrow & title
           pctx.textAlign = 'center';
           pctx.fillStyle = '#d9b672';
           pctx.font = '600 18px Georgia, serif';
-          pctx.fillText('ROYAL WEDDING RECEPTION  ·  KEEPSAKE PASS', W / 2, 108);
+          pctx.fillText(
+            isWeddingInvite ? 'ROYAL WEDDING & RECEPTION  ·  KEEPSAKE PASS' : 'ROYAL WEDDING RECEPTION  ·  KEEPSAKE PASS',
+            W / 2,
+            isWeddingInvite ? 92 : 108
+          );
 
           // Decorative arch portal for Durbar portrait
-          const ax = 225, ay = 148, aw = 450, ah = 540;
+          const ax = isWeddingInvite ? 265 : 225;
+          const ay = isWeddingInvite ? 120 : 148;
+          const aw = isWeddingInvite ? 370 : 450;
+          const ah = isWeddingInvite ? 430 : 540;
+          const archR = aw / 2;
           pctx.save();
           pctx.beginPath();
           pctx.moveTo(ax, ay + ah);
-          pctx.lineTo(ax, ay + 225);
-          pctx.arc(W / 2, ay + 225, aw / 2, Math.PI, 0, false);
+          pctx.lineTo(ax, ay + archR);
+          pctx.arc(W / 2, ay + archR, archR, Math.PI, 0, false);
           pctx.lineTo(ax + aw, ay + ah);
           pctx.closePath();
           pctx.fillStyle = '#14060b';
@@ -2968,58 +3180,116 @@
             const scale = Math.min((aw * 0.92) / portraitImg.width, (ah * 0.92) / portraitImg.height);
             const dw = portraitImg.width * scale;
             const dh = portraitImg.height * scale;
-            pctx.drawImage(portraitImg, W / 2 - dw / 2, ay + ah - dh + 18, dw, dh);
+            pctx.drawImage(portraitImg, W / 2 - dw / 2, ay + ah - dh + 16, dw, dh);
           }
           pctx.restore();
 
-          // Couple Names
-          pctx.fillStyle = '#f3e0b5';
-          pctx.font = '600 58px Georgia, serif';
-          pctx.fillText('Logesh  &  Kirthiga', W / 2, 772);
+          if (isWeddingInvite) {
+            // Couple Names & Parents (compact vertical rhythm for two events)
+            pctx.fillStyle = '#f3e0b5';
+            pctx.font = '600 52px Georgia, serif';
+            pctx.fillText('Logesh  &  Kirthiga', W / 2, 616);
 
-          // Parents blessing line
-          pctx.fillStyle = 'rgba(250, 242, 228, 0.78)';
-          pctx.font = 'italic 22px Georgia, serif';
-          pctx.fillText('Son of Mr. G. Anandakumar & Mrs. G. Shanthi', W / 2, 822);
-          pctx.fillText('Daughter of Mr. R. Padmanaban & Mrs. P. Selvi', W / 2, 856);
+            pctx.fillStyle = 'rgba(250, 242, 228, 0.78)';
+            pctx.font = 'italic 20px Georgia, serif';
+            pctx.fillText('Son of Mr. G. Anandakumar & Mrs. G. Shanthi', W / 2, 658);
+            pctx.fillText('Daughter of Mr. R. Padmanaban & Mrs. P. Selvi', W / 2, 688);
 
-          // Brass divider line
-          pctx.strokeStyle = 'rgba(217, 182, 114, 0.5)';
-          pctx.lineWidth = 1.5;
-          pctx.beginPath();
-          pctx.moveTo(190, 902);
-          pctx.lineTo(710, 902);
-          pctx.stroke();
+            pctx.strokeStyle = 'rgba(217, 182, 114, 0.48)';
+            pctx.lineWidth = 1.5;
+            pctx.beginPath();
+            pctx.moveTo(190, 718);
+            pctx.lineTo(710, 718);
+            pctx.stroke();
 
-          // Date & Time Block
-          pctx.fillStyle = '#d9b672';
-          pctx.font = '600 18px Georgia, serif';
-          pctx.fillText('SATURDAY  ·  23 JANUARY 2027  ·  6:30 PM ONWARDS', W / 2, 954);
+            // Event 1: Wedding Muhurtham
+            pctx.fillStyle = '#d9b672';
+            pctx.font = '600 17px Georgia, serif';
+            pctx.fillText('WEDDING MUHURTHAM  ·  WED, 20 JAN 2027  ·  5:00 AM – 6:00 AM', W / 2, 762);
+            pctx.fillStyle = '#faf2e4';
+            pctx.font = '600 28px Georgia, serif';
+            pctx.fillText('Arupadai Veedu Marriage Hall', W / 2, 804);
+            pctx.fillStyle = 'rgba(250, 242, 228, 0.78)';
+            pctx.font = '19px Georgia, serif';
+            pctx.fillText('Kundrathur Murugan Temple, Service Rd, Kunrattur, Tamil Nadu 600069', W / 2, 838);
 
-          // Venue Block
-          pctx.fillStyle = '#faf2e4';
-          pctx.font = '600 34px Georgia, serif';
-          pctx.fillText('Golden Paradise', W / 2, 1022);
-          pctx.fillStyle = 'rgba(250, 242, 228, 0.8)';
-          pctx.font = '21px Georgia, serif';
-          pctx.fillText('Shop No. 10, 6, 80 Feet Road, Sathya Garden', W / 2, 1064);
-          pctx.fillText('Saligramam, Chennai – 600093', W / 2, 1096);
+            pctx.strokeStyle = 'rgba(217, 182, 114, 0.28)';
+            pctx.beginPath();
+            pctx.moveTo(280, 876);
+            pctx.lineTo(620, 876);
+            pctx.stroke();
 
-          // Footer Ticket Seal
-          pctx.fillStyle = 'rgba(217, 182, 114, 0.14)';
-          pctx.fillRect(150, 1160, 600, 74);
-          pctx.strokeStyle = 'rgba(217, 182, 114, 0.45)';
-          pctx.strokeRect(150, 1160, 600, 74);
-          pctx.fillStyle = '#f3e0b5';
-          pctx.font = '600 17px Georgia, serif';
-          pctx.fillText('PASS NO. LK-230127  ·  YOUR PRESENCE IS OUR GREATEST GIFT', W / 2, 1204);
+            // Event 2: Wedding Reception
+            pctx.fillStyle = '#d9b672';
+            pctx.font = '600 17px Georgia, serif';
+            pctx.fillText('WEDDING RECEPTION  ·  SAT, 23 JAN 2027  ·  6:30 PM ONWARDS', W / 2, 922);
+            pctx.fillStyle = '#faf2e4';
+            pctx.font = '600 28px Georgia, serif';
+            pctx.fillText('Golden Paradise', W / 2, 964);
+            pctx.fillStyle = 'rgba(250, 242, 228, 0.78)';
+            pctx.font = '19px Georgia, serif';
+            pctx.fillText('Shop No. 10, 6, 80 Feet Road, Sathya Garden, Saligramam, Chennai – 600093', W / 2, 998);
+
+            // Footer Ticket Seal
+            pctx.fillStyle = 'rgba(217, 182, 114, 0.14)';
+            pctx.fillRect(140, 1130, 620, 74);
+            pctx.strokeStyle = 'rgba(217, 182, 114, 0.45)';
+            pctx.strokeRect(140, 1130, 620, 74);
+            pctx.fillStyle = '#f3e0b5';
+            pctx.font = '600 16px Georgia, serif';
+            pctx.fillText('PASS NO. LK-20230127  ·  YOUR PRESENCE IS OUR GREATEST GIFT', W / 2, 1173);
+          } else {
+            // Couple Names
+            pctx.fillStyle = '#f3e0b5';
+            pctx.font = '600 58px Georgia, serif';
+            pctx.fillText('Logesh  &  Kirthiga', W / 2, 772);
+
+            // Parents blessing line
+            pctx.fillStyle = 'rgba(250, 242, 228, 0.78)';
+            pctx.font = 'italic 22px Georgia, serif';
+            pctx.fillText('Son of Mr. G. Anandakumar & Mrs. G. Shanthi', W / 2, 822);
+            pctx.fillText('Daughter of Mr. R. Padmanaban & Mrs. P. Selvi', W / 2, 856);
+
+            // Brass divider line
+            pctx.strokeStyle = 'rgba(217, 182, 114, 0.5)';
+            pctx.lineWidth = 1.5;
+            pctx.beginPath();
+            pctx.moveTo(190, 902);
+            pctx.lineTo(710, 902);
+            pctx.stroke();
+
+            // Date & Time Block
+            pctx.fillStyle = '#d9b672';
+            pctx.font = '600 18px Georgia, serif';
+            pctx.fillText('SATURDAY  ·  23 JANUARY 2027  ·  6:30 PM ONWARDS', W / 2, 954);
+
+            // Venue Block
+            pctx.fillStyle = '#faf2e4';
+            pctx.font = '600 34px Georgia, serif';
+            pctx.fillText('Golden Paradise', W / 2, 1022);
+            pctx.fillStyle = 'rgba(250, 242, 228, 0.8)';
+            pctx.font = '21px Georgia, serif';
+            pctx.fillText('Shop No. 10, 6, 80 Feet Road, Sathya Garden', W / 2, 1064);
+            pctx.fillText('Saligramam, Chennai – 600093', W / 2, 1096);
+
+            // Footer Ticket Seal
+            pctx.fillStyle = 'rgba(217, 182, 114, 0.14)';
+            pctx.fillRect(150, 1160, 600, 74);
+            pctx.strokeStyle = 'rgba(217, 182, 114, 0.45)';
+            pctx.strokeRect(150, 1160, 600, 74);
+            pctx.fillStyle = '#f3e0b5';
+            pctx.font = '600 17px Georgia, serif';
+            pctx.fillText('PASS NO. LK-230127  ·  YOUR PRESENCE IS OUR GREATEST GIFT', W / 2, 1204);
+          }
 
           passCanvas.toBlob((blob) => {
             if (!blob) return;
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'Logesh-Kirthiga-Reception-Keepsake-Pass.png';
+            a.download = isWeddingInvite
+              ? 'Logesh-Kirthiga-Wedding-Reception-Keepsake-Pass.png'
+              : 'Logesh-Kirthiga-Reception-Keepsake-Pass.png';
             document.body.appendChild(a);
             a.click();
             a.remove();

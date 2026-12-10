@@ -791,6 +791,32 @@
         0 20px 50px rgba(0, 0, 0, 0.55),
         inset 0 0 0 6px rgba(217, 182, 114, 0.14);
       text-align: center;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .muhurtham-secret {
+      opacity: 0.2;
+      transform: scale(0.95);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .muhurtham-card.revealed .muhurtham-secret {
+      opacity: 1;
+      transform: scale(1);
+    }
+    #weddingScratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      cursor: crosshair;
+      touch-action: none;
+      transition: opacity 0.65s ease;
+    }
+    .muhurtham-card.revealed #weddingScratchCanvas {
+      opacity: 0;
+      pointer-events: none;
     }
     .muhurtham-card .date-day {
       color: var(--brass);
@@ -1831,23 +1857,32 @@
 
       <!-- Wedding Muhurtham Date Card & Live Countdown (Shown ONLY for ?invite=wedding) -->
       <div class="wedding-only" id="weddingDateSection" style="margin-bottom: 24px;">
+        <p class="chapter-eyebrow" style="margin-bottom: 6px;">Wedding Muhurtham</p>
         <div class="muhurtham-card" id="muhurthamCard">
-          <p class="chapter-eyebrow" style="margin-bottom: 10px;">Wedding Muhurtham</p>
-          <div class="date-day">Wednesday</div>
-          <div class="date-num">20</div>
-          <div class="date-month">January</div>
-          <div class="date-year">2027</div>
-          <div class="date-time">5:00 AM – 6:00 AM</div>
-          <p class="muhurtham-venue-tag">Arupadai Veedu Marriage Hall<br>Kundrathur Murugan Temple, Chennai</p>
+          <div class="muhurtham-secret" id="weddingDateSecret">
+            <p class="chapter-eyebrow" style="margin-bottom: 10px;">Wedding Muhurtham</p>
+            <div class="date-day">Wednesday</div>
+            <div class="date-num">20</div>
+            <div class="date-month">January</div>
+            <div class="date-year">2027</div>
+            <div class="date-time">5:00 AM – 6:00 AM</div>
+            <p class="muhurtham-venue-tag">Arupadai Veedu Marriage Hall<br>Kundrathur Murugan Temple, Chennai</p>
+          </div>
+          <canvas id="weddingScratchCanvas" aria-label="Scratch gold leaf to uncover wedding muhurtham date"></canvas>
         </div>
-        <p class="countdown-label" style="margin-top: 14px;">Countdown to Wedding Muhurtham</p>
-        <div class="countdown-grid" id="weddingCountdownGrid" style="margin-bottom: 8px;">
-          <div class="cd-cell"><b id="wed-cd-days">—</b><small>Days</small></div>
-          <div class="cd-cell"><b id="wed-cd-hours">—</b><small>Hours</small></div>
-          <div class="cd-cell"><b id="wed-cd-mins">—</b><small>Mins</small></div>
-          <div class="cd-cell"><b id="wed-cd-secs">—</b><small>Secs</small></div>
+        <p class="scratch-prompt" id="weddingScratchPrompt">Brush across the arch to reveal Muhurtham</p>
+        <button class="scratch-skip" id="revealWedDateBtn" type="button" onclick="revealWeddingGoldDate()">Reveal without scratching</button>
+
+        <div class="unlocked-actions" id="weddingUnlockedActions">
+          <p class="countdown-label" style="margin-top: 6px;">Countdown to Wedding Muhurtham</p>
+          <div class="countdown-grid" id="weddingCountdownGrid" style="margin-bottom: 8px;">
+            <div class="cd-cell"><b id="wed-cd-days">—</b><small>Days</small></div>
+            <div class="cd-cell"><b id="wed-cd-hours">—</b><small>Hours</small></div>
+            <div class="cd-cell"><b id="wed-cd-mins">—</b><small>Mins</small></div>
+            <div class="cd-cell"><b id="wed-cd-secs">—</b><small>Secs</small></div>
+          </div>
         </div>
-        <div class="zari-divider" style="margin: 18px auto 12px;"></div>
+        <div class="zari-divider" style="margin: 22px auto 12px;"></div>
         <p class="chapter-eyebrow" style="margin-bottom: 4px;">Wedding Reception</p>
       </div>
 
@@ -2480,8 +2515,9 @@
       }
       requestAnimationFrame(updateDepthFlow);
 
-      /* ===== 4. SCRATCH ZARI GOLD-LEAF ARCH ===== */
+      /* ===== 4. SCRATCH ZARI GOLD-LEAF ARCHES ===== */
       let isDateRevealed = false;
+      let isWedDateRevealed = false;
       let isScratchInitialized = false;
 
       window.revealGoldDate = function() {
@@ -2498,13 +2534,24 @@
         createPetalsBurst(48);
       };
 
-      function initScratchAltar() {
-        if (isScratchInitialized) return;
-        isScratchInitialized = true;
+      window.revealWeddingGoldDate = function() {
+        if (!isWeddingInvite || isWedDateRevealed) return;
+        isWedDateRevealed = true;
+        const card = document.getElementById('muhurthamCard');
+        if (card) card.classList.add('revealed');
+        const prompt = document.getElementById('weddingScratchPrompt');
+        if (prompt) prompt.textContent = 'Wednesday, 20 January 2027 · 5:00 AM – 6:00 AM';
+        const skip = document.getElementById('revealWedDateBtn');
+        if (skip) skip.style.display = 'none';
+        const unlocked = document.getElementById('weddingUnlockedActions');
+        if (unlocked) unlocked.classList.add('show');
+        createPetalsBurst(48);
+      };
 
-        const canvas = document.getElementById('scratchCanvas');
-        const card = document.getElementById('altarCard');
-        if (!canvas || !card) return;
+      function setupScratchCard({ canvasId, cardId, subtitle, isRevealedFn, onReveal }) {
+        const canvas = document.getElementById(canvasId);
+        const card = document.getElementById(cardId);
+        if (!canvas || !card || !card.clientWidth) return;
         const ctx = canvas.getContext('2d');
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
@@ -2544,7 +2591,7 @@
           ctx.font = '700 17px "Cinzel", Georgia, serif';
           ctx.fillText('SCRATCH TO REVEAL', w / 2, h / 2 - 4);
           ctx.font = 'italic 15px "Cormorant Garamond", Georgia, serif';
-          ctx.fillText('the evening we celebrate', w / 2, h / 2 + 20);
+          ctx.fillText(subtitle, w / 2, h / 2 + 20);
         }
 
         paintZariLeaf();
@@ -2555,7 +2602,7 @@
         let strokeCounter = 0;
 
         function scratchAt(clientX, clientY) {
-          if (isDateRevealed) return;
+          if (isRevealedFn()) return;
           const rect = canvas.getBoundingClientRect();
           const x = clientX - rect.left;
           const y = clientY - rect.top;
@@ -2564,7 +2611,7 @@
           ctx.globalCompositeOperation = 'destination-out';
           ctx.lineCap = 'round';
           ctx.lineJoin = 'round';
-          ctx.lineWidth = 42;
+          ctx.lineWidth = 48;
           ctx.beginPath();
           if (lastX !== null && lastY !== null) {
             ctx.moveTo(lastX, lastY);
@@ -2579,25 +2626,25 @@
           lastX = x;
           lastY = y;
           strokeCounter++;
-          if (strokeCounter % 6 === 0) checkClearedRatio();
+          if (strokeCounter % 5 === 0) checkClearedRatio();
         }
 
         function checkClearedRatio() {
-          if (isDateRevealed) return;
+          if (isRevealedFn()) return;
           const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
           let cleared = 0, total = 0;
           for (let i = 3; i < data.length; i += 64) {
             total++;
             if (data[i] < 128) cleared++;
           }
-          if (total > 0 && cleared / total > 0.36) window.revealGoldDate();
+          if (total > 0 && cleared / total > 0.20) onReveal();
         }
 
         canvas.addEventListener('pointerdown', (e) => {
           isDrawing = true;
           lastX = null;
           lastY = null;
-          canvas.setPointerCapture(e.pointerId);
+          try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
           scratchAt(e.clientX, e.clientY);
         });
         canvas.addEventListener('pointermove', (e) => {
@@ -2611,6 +2658,29 @@
         };
         canvas.addEventListener('pointerup', stopDrawing);
         canvas.addEventListener('pointercancel', stopDrawing);
+      }
+
+      function initScratchAltar() {
+        if (isScratchInitialized) return;
+        isScratchInitialized = true;
+
+        setupScratchCard({
+          canvasId: 'scratchCanvas',
+          cardId: 'altarCard',
+          subtitle: 'the evening we celebrate',
+          isRevealedFn: () => isDateRevealed,
+          onReveal: window.revealGoldDate
+        });
+
+        if (isWeddingInvite) {
+          setupScratchCard({
+            canvasId: 'weddingScratchCanvas',
+            cardId: 'muhurthamCard',
+            subtitle: 'the auspicious morning',
+            isRevealedFn: () => isWedDateRevealed,
+            onReveal: window.revealWeddingGoldDate
+          });
+        }
       }
 
       /* ===== 5. LIVE COUNTDOWNS (MUHURTHAM & RECEPTION) ===== */
